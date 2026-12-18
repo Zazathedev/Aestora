@@ -5,7 +5,10 @@
     "footer": {
       "type": "footer",
       "settings": {
-        "blurb": "Nature. Warmth. Reconnection. Premium outdoor wellness for a private sanctuary at home."
+        "blurb": "Nature. Warmth. Reconnection. Premium outdoor wellness for a private sanctuary at home.",
+        "social_instagram": "https://www.instagram.com/aestoraessentialsofficial",
+        "social_facebook": "https://www.facebook.com/share/1M1wj7nMu5/",
+        "social_tiktok": "https://www.tiktok.com/@aestoraessentialofficial"
       }
     }
   },
