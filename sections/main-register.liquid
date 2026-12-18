@@ -1,0 +1,29 @@
+<div class="wrap section account">
+  <div>
+    <p class="eyebrow">Account</p>
+    <h1 style="font-size:clamp(2.4rem,4vw,4rem);color:var(--deep)">Create an account.</h1>
+  </div>
+  <div class="panel">
+    {% form 'create_customer' %}
+      {{ form.errors | default_errors }}
+      <label class="stack">First name
+        <input class="field" type="text" name="customer[first_name]" autocomplete="given-name">
+      </label>
+      <label class="stack" style="margin-top:1rem">Last name
+        <input class="field" type="text" name="customer[last_name]" autocomplete="family-name">
+      </label>
+      <label class="stack" style="margin-top:1rem">Email
+        <input class="field" type="email" name="customer[email]" autocomplete="email" required>
+      </label>
+      <label class="stack" style="margin-top:1rem">Password
+        <input class="field" type="password" name="customer[password]" autocomplete="new-password" required>
+      </label>
+      <button class="btn" style="margin-top:1.2rem" type="submit">Create account</button>
+    {% endform %}
+    <p style="margin-top:1rem"><a href="{{ routes.account_login_url }}">Sign in</a></p>
+  </div>
+</div>
+
+{% schema %}
+{ "name": "Register", "settings": [] }
+{% endschema %}

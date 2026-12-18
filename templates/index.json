@@ -1,0 +1,268 @@
+{
+  "sections": {
+    "hero": {
+      "type": "hero",
+      "settings": {}
+    },
+    "collections": {
+      "type": "featured-collections",
+      "settings": {},
+      "blocks": {
+        "c1": {
+          "type": "collection",
+          "settings": {
+            "title": "Outdoor Barrel Saunas",
+            "fallback": "barrel"
+          }
+        },
+        "c2": {
+          "type": "collection",
+          "settings": {
+            "title": "Outdoor Cabin Saunas",
+            "fallback": "cabin"
+          }
+        },
+        "c3": {
+          "type": "collection",
+          "settings": {
+            "title": "Traditional Finnish Saunas",
+            "fallback": "finnish"
+          }
+        },
+        "c4": {
+          "type": "collection",
+          "settings": {
+            "title": "Indoor Infrared Saunas",
+            "fallback": "infrared"
+          }
+        },
+        "c5": {
+          "type": "collection",
+          "settings": {
+            "title": "Cold Plunges",
+            "fallback": "plunge"
+          }
+        },
+        "c6": {
+          "type": "collection",
+          "settings": {
+            "title": "Sauna Accessories",
+            "fallback": "accessories"
+          }
+        }
+      },
+      "block_order": [
+        "c1",
+        "c2",
+        "c3",
+        "c4",
+        "c5",
+        "c6"
+      ]
+    },
+    "brand": {
+      "type": "brand-intro",
+      "settings": {}
+    },
+    "gallery": {
+      "type": "lifestyle-gallery",
+      "settings": {},
+      "blocks": {
+        "g1": {
+          "type": "image",
+          "settings": {
+            "fallback": "hero",
+            "alt": "Cedar barrel sauna in a landscaped garden"
+          }
+        },
+        "g2": {
+          "type": "image",
+          "settings": {
+            "fallback": "cabin",
+            "alt": "Modern cedar sauna cabin in a pine forest"
+          }
+        },
+        "g3": {
+          "type": "image",
+          "settings": {
+            "fallback": "plunge",
+            "alt": "Cedar cold plunge on a stone terrace"
+          }
+        },
+        "g4": {
+          "type": "image",
+          "settings": {
+            "fallback": "lake",
+            "alt": "Lakeside sauna at sunset"
+          }
+        },
+        "g5": {
+          "type": "image",
+          "settings": {
+            "fallback": "interior",
+            "alt": "Warm sauna interior"
+          }
+        },
+        "g6": {
+          "type": "image",
+          "settings": {
+            "fallback": "deck",
+            "alt": "Cedar deck and sauna in a forest"
+          }
+        },
+        "g7": {
+          "type": "image",
+          "settings": {
+            "fallback": "finnish",
+            "alt": "Traditional timber sauna beside a lake"
+          }
+        }
+      },
+      "block_order": [
+        "g1",
+        "g2",
+        "g3",
+        "g4",
+        "g5",
+        "g6",
+        "g7"
+      ]
+    },
+    "why": {
+      "type": "why-aestora",
+      "settings": {},
+      "blocks": {
+        "w1": {
+          "type": "point",
+          "settings": {
+            "number": "01",
+            "title": "Thoughtful craftsmanship",
+            "text": "Each product page is built to hold the maker\u2019s real details \u2014 seating, materials, heater, and dimensions \u2014 so a comparison is calm and specific."
+          }
+        },
+        "w2": {
+          "type": "point",
+          "settings": {
+            "number": "02",
+            "title": "Premium materials",
+            "text": "Cedar and stone lead the collection\u2019s character. The material of any single unit is whatever the supplier states on that product, not a blanket claim."
+          }
+        },
+        "w3": {
+          "type": "point",
+          "settings": {
+            "number": "03",
+            "title": "Elevated outdoor living",
+            "text": "Barrel rooms, cabins, traditional houses, and cold plunges, edited for gardens, decks, and forest properties."
+          }
+        },
+        "w4": {
+          "type": "point",
+          "settings": {
+            "number": "04",
+            "title": "Dedicated customer support",
+            "text": "Questions about a product, freight, or an order go through the contact page. Add your support email and hours before launch \u2014 they are not published yet."
+          }
+        }
+      },
+      "block_order": [
+        "w1",
+        "w2",
+        "w3",
+        "w4"
+      ]
+    },
+    "products": {
+      "type": "featured-products",
+      "settings": {}
+    },
+    "inspiration": {
+      "type": "inspiration",
+      "settings": {}
+    },
+    "reviews": {
+      "type": "reviews",
+      "settings": {}
+    },
+    "faq": {
+      "type": "faq",
+      "settings": {},
+      "blocks": {
+        "q1": {
+          "type": "question",
+          "settings": {
+            "question": "What kinds of saunas are in the collection?",
+            "answer": "<p>Outdoor barrel saunas, outdoor cabin saunas, traditional Finnish saunas, and indoor infrared saunas, with cold plunges, heaters, and accessories alongside them. What is available is whatever you publish in the catalog.</p>"
+          }
+        },
+        "q2": {
+          "type": "question",
+          "settings": {
+            "question": "What are the saunas made from?",
+            "answer": "<p>Wood species is listed on each product when the supplier provides it. Cedar is common in this category. Confirm the material on the specific product. Photographs are not a material certificate.</p>"
+          }
+        },
+        "q3": {
+          "type": "question",
+          "settings": {
+            "question": "How is a sauna installed?",
+            "answer": "<p>Requirements change with the model: base, clearances, and often a dedicated electrical circuit. Installation is not included unless a listing says so. A licensed electrician handles power, and local code governs.</p>"
+          }
+        },
+        "q4": {
+          "type": "question",
+          "settings": {
+            "question": "Where do you deliver?",
+            "answer": "<p>The collection is intended for the United States. Freight method, regions, and lead times belong on the shipping policy once you have decided them.</p>"
+          }
+        },
+        "q5": {
+          "type": "question",
+          "settings": {
+            "question": "What warranty is included?",
+            "answer": "<p>Only the warranty you publish. No length of coverage is assumed by the theme.</p>"
+          }
+        },
+        "q6": {
+          "type": "question",
+          "settings": {
+            "question": "How do I care for the wood and the heater?",
+            "answer": "<p>See the maintenance guide for general habits. The instructions shipped with the unit take precedence.</p>"
+          }
+        },
+        "q7": {
+          "type": "question",
+          "settings": {
+            "question": "What heating systems are used?",
+            "answer": "<p>Traditional rooms may use an electric or a wood-fired heater. Infrared rooms use infrared panels. Confirm the type on the product, and have an electrician review any circuit.</p>"
+          }
+        }
+      },
+      "block_order": [
+        "q1",
+        "q2",
+        "q3",
+        "q4",
+        "q5",
+        "q6",
+        "q7"
+      ]
+    },
+    "newsletter": {
+      "type": "newsletter",
+      "settings": {}
+    }
+  },
+  "order": [
+    "hero",
+    "collections",
+    "brand",
+    "gallery",
+    "why",
+    "products",
+    "inspiration",
+    "reviews",
+    "faq",
+    "newsletter"
+  ]
+}

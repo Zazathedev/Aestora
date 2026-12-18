@@ -1,0 +1,37 @@
+<div class="wrap section account">
+  <div>
+    <p class="eyebrow">Account</p>
+    <h1 style="font-size:clamp(2.4rem,4vw,4rem);color:var(--deep)">Sign in.</h1>
+    <p class="lede">Orders and addresses are kept by Shopify, not by this theme.</p>
+  </div>
+  <div class="panel">
+    {% form 'customer_login' %}
+      {{ form.errors | default_errors }}
+      <label class="stack">Email
+        <input class="field" type="email" name="customer[email]" autocomplete="email" required>
+      </label>
+      <label class="stack" style="margin-top:1rem">Password
+        <input class="field" type="password" name="customer[password]" autocomplete="current-password" required>
+      </label>
+      <button class="btn" style="margin-top:1.2rem" type="submit">Sign in</button>
+    {% endform %}
+    <p style="margin-top:1rem"><a href="{{ routes.account_register_url }}">Create account</a></p>
+    <p><a href="#recover">Forgot password</a></p>
+    <div id="recover" style="margin-top:1.5rem">
+      {% form 'recover_customer_password' %}
+        {{ form.errors | default_errors }}
+        {% if form.posted_successfully? %}
+          <p class="note">If an account exists for that email, a reset link is on its way.</p>
+        {% endif %}
+        <label class="stack">Email
+          <input class="field" type="email" name="email" autocomplete="email" required>
+        </label>
+        <button class="btn btn--ghost" style="margin-top:1rem" type="submit">Send reset link</button>
+      {% endform %}
+    </div>
+  </div>
+</div>
+
+{% schema %}
+{ "name": "Login", "settings": [] }
+{% endschema %}

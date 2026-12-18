@@ -1,0 +1,134 @@
+<header class="header">
+  <div class="header__bar">
+    <button class="icon-btn menu-btn" type="button" data-open="menu-drawer" aria-label="Open menu">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+    </button>
+    <span class="header__spacer" aria-hidden="true"></span>
+    <div style="position:absolute;left:50%;transform:translateX(-50%)">
+      {% render 'logo' %}
+    </div>
+    <div class="header__tools">
+      <button class="icon-btn" type="button" data-search-toggle aria-expanded="false" aria-controls="search-panel" aria-label="Search">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6"/><path d="M16 16l4 4"/></svg>
+      </button>
+      <a class="icon-btn" href="{{ routes.account_url }}" aria-label="Customer account">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="3.2"/><path d="M5 19.2c1.4-3 3.8-4.4 7-4.4s5.6 1.4 7 4.4"/></svg>
+      </a>
+      <button class="icon-btn" type="button" data-open="cart-drawer" aria-label="Cart">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 8h12l-1 12H7L6 8z"/><path d="M9 8V7a3 3 0 0 1 6 0v1"/></svg>
+        <span class="cart-count" data-cart-count {% if cart.item_count == 0 %}hidden{% endif %}>{{ cart.item_count }}</span>
+      </button>
+    </div>
+  </div>
+  <nav class="nav" aria-label="Primary">
+    <ul>
+      {% if section.settings.menu != blank and section.settings.menu.links.size > 0 %}
+        {% for link in section.settings.menu.links %}
+          <li><a href="{{ link.url }}">{{ link.title }}</a></li>
+        {% endfor %}
+      {% else %}
+        <li><a href="{{ routes.root_url }}">Home</a></li>
+        <li><a href="/collections/outdoor-saunas">Outdoor Saunas</a></li>
+        <li><a href="/collections/indoor-infrared-saunas">Indoor Saunas</a></li>
+        <li><a href="/collections/cold-plunges">Cold Plunges</a></li>
+        <li><a href="/collections/sauna-accessories">Accessories</a></li>
+        <li><a href="/pages/about">Our Story</a></li>
+      {% endif %}
+    </ul>
+  </nav>
+  <div class="search-panel" id="search-panel">
+    <form action="{{ routes.search_url }}" method="get" role="search">
+      <label class="sr" for="header-search">Search</label>
+      <input class="field" id="header-search" type="search" name="q" placeholder="Search saunas, plunges, pages" value="{{ search.terms | escape }}">
+      <button class="btn" type="submit">Search</button>
+    </form>
+  </div>
+</header>
+
+<div class="drawer-root drawer-root--left" id="menu-drawer" aria-hidden="true">
+  <div class="drawer" role="dialog" aria-modal="true" aria-label="Menu">
+    <div class="drawer__head">
+      {% render 'logo' %}
+      <button class="icon-btn" type="button" data-close="menu-drawer" aria-label="Close menu">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+      </button>
+    </div>
+    <nav aria-label="Mobile">
+      {% if section.settings.menu != blank and section.settings.menu.links.size > 0 %}
+        {% for link in section.settings.menu.links %}
+          <a class="nav-link" href="{{ link.url }}">{{ link.title }}</a>
+        {% endfor %}
+      {% else %}
+        <a class="nav-link" href="{{ routes.root_url }}">Home</a>
+        <a class="nav-link" href="/collections/outdoor-saunas">Outdoor Saunas</a>
+        <a class="nav-link" href="/collections/indoor-infrared-saunas">Indoor Saunas</a>
+        <a class="nav-link" href="/collections/cold-plunges">Cold Plunges</a>
+        <a class="nav-link" href="/collections/sauna-accessories">Accessories</a>
+        <a class="nav-link" href="/pages/about">Our Story</a>
+      {% endif %}
+    </nav>
+  </div>
+</div>
+
+<div class="drawer-root" id="cart-drawer" aria-hidden="true">
+  <div class="drawer" role="dialog" aria-modal="true" aria-label="Cart">
+    <div class="drawer__head">
+      <h2>Your cart</h2>
+      <button class="icon-btn" type="button" data-close="cart-drawer" aria-label="Close cart">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+      </button>
+    </div>
+    <div data-cart-body>
+      {% if cart.item_count == 0 %}
+        <p class="empty">Your cart is empty.</p>
+      {% else %}
+        {% for item in cart.items %}
+          <article class="cart-line">
+            <a href="{{ item.url }}">
+              {% if item.image %}
+                {{ item.image | image_url: width: 200 | image_tag: alt: item.title, loading: 'lazy' }}
+              {% endif %}
+            </a>
+            <div style="flex:1">
+              <a href="{{ item.url }}">{{ item.product.title }}</a>
+              {% unless item.product.has_only_default_variant %}
+                <p class="muted">{{ item.variant.title }}</p>
+              {% endunless %}
+              <div class="qty">
+                <button type="button" data-qty-change="{{ item.key }}" data-qty="{{ item.quantity | minus: 1 }}" aria-label="Decrease quantity">−</button>
+                <span>{{ item.quantity }}</span>
+                <button type="button" data-qty-change="{{ item.key }}" data-qty="{{ item.quantity | plus: 1 }}" aria-label="Increase quantity">+</button>
+              </div>
+            </div>
+            <p>{{ item.final_line_price | money }}</p>
+          </article>
+        {% endfor %}
+      {% endif %}
+    </div>
+    <div class="drawer__foot" data-cart-foot {% if cart.item_count == 0 %}hidden{% endif %}>
+      <div style="width:100%">
+        <div style="display:flex;justify-content:space-between;align-items:baseline">
+          <span class="kicker">Subtotal</span>
+          <strong data-cart-total>{{ cart.total_price | money }}</strong>
+        </div>
+        <p class="muted" style="margin:0.6rem 0 1rem">Shipping is calculated at Shopify checkout once your freight terms are set.</p>
+        <a class="btn btn--ghost btn--block" href="{{ routes.cart_url }}">View cart</a>
+        <a class="btn btn--block" style="margin-top:0.6rem" href="/checkout">Checkout</a>
+      </div>
+    </div>
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "Header",
+  "settings": [
+    {
+      "type": "link_list",
+      "id": "menu",
+      "label": "Menu",
+      "default": "main-menu"
+    }
+  ]
+}
+{% endschema %}

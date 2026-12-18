@@ -1,0 +1,15 @@
+{
+  "sections": {
+    "main": {
+      "type": "main-page",
+      "settings": {
+        "eyebrow": "Our story",
+        "intro": "<p>AESTORA ESSENTIALS is a premium outdoor wellness collection for the United States. It brings together saunas, cold plunges, and the accessories around them.</p><p>A founding year, a founder, a workshop address, a telephone number, and an email have not been supplied. Do not invent them. Replace this text with the story you can stand behind.</p>",
+        "lede": "Nature. Warmth. Reconnection. A private wellness sanctuary, considered for the home."
+      }
+    }
+  },
+  "order": [
+    "main"
+  ]
+}

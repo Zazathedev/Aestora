@@ -1,0 +1,62 @@
+<div class="wrap section">
+  <p class="eyebrow">Cart</p>
+  <h1 style="font-size:clamp(2.4rem,4vw,4rem);color:var(--deep)">Your selection.</h1>
+  {% if cart.item_count == 0 %}
+    <p class="empty">Your cart is empty.</p>
+    <a class="btn" href="/collections/outdoor-saunas">Explore saunas</a>
+  {% else %}
+    {% form 'cart', cart %}
+      <table class="plain" style="margin-top:2rem">
+        <thead>
+          <tr>
+            <th>Piece</th>
+            <th>Quantity</th>
+            <th>Total</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for item in cart.items %}
+            <tr>
+              <td>
+                <a href="{{ item.url }}" style="display:flex;gap:0.8rem;align-items:center">
+                  {% if item.image %}
+                    {{ item.image | image_url: width: 160 | image_tag: alt: item.title }}
+                  {% endif %}
+                  <span>
+                    {{ item.product.title }}
+                    {% unless item.product.has_only_default_variant %}
+                      <span class="muted" style="display:block">{{ item.variant.title }}</span>
+                    {% endunless %}
+                  </span>
+                </a>
+                <a href="{{ item.url_to_remove }}" class="linkish">Remove</a>
+              </td>
+              <td>
+                <input class="field" style="width:4rem" type="number" name="updates[]" value="{{ item.quantity }}" min="0" aria-label="Quantity for {{ item.title | escape }}">
+              </td>
+              <td>{{ item.final_line_price | money }}</td>
+            </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+      <div style="max-width:28rem;margin-left:auto;margin-top:2rem">
+        <div style="display:flex;justify-content:space-between;align-items:baseline">
+          <span class="kicker">Subtotal</span>
+          <span style="font-family:var(--serif);font-size:2rem">{{ cart.total_price | money }}</span>
+        </div>
+        <p class="muted" style="margin:0.6rem 0 1rem">Shipping and tax are calculated in Shopify checkout. Freight terms should be published on your shipping policy before you sell.</p>
+        <button class="btn btn--ghost" type="submit" name="update">Update cart</button>
+        <button class="btn" style="margin-left:0.5rem" type="submit" name="checkout">Checkout</button>
+        <p class="muted" style="margin-top:1rem">
+          <a href="/pages/shipping-policy" style="text-decoration:underline">Shipping</a>
+          · <a href="/pages/returns" style="text-decoration:underline">Returns</a>
+          · <a href="/pages/warranty" style="text-decoration:underline">Warranty</a>
+        </p>
+      </div>
+    {% endform %}
+  {% endif %}
+</div>
+
+{% schema %}
+{ "name": "Cart", "settings": [] }
+{% endschema %}

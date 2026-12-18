@@ -1,0 +1,27 @@
+<div class="wrap section">
+  <p class="eyebrow">Order</p>
+  <h1 style="font-size:clamp(2.4rem,4vw,4rem);color:var(--deep)">{{ order.name }}</h1>
+  <p class="muted" style="margin-top:0.5rem">{{ order.created_at | date: '%B %d, %Y' }} · {{ order.financial_status_label }}</p>
+  <table class="plain" style="margin-top:1.5rem">
+    <thead><tr><th>Item</th><th>Qty</th><th>Total</th></tr></thead>
+    <tbody>
+      {% for line_item in order.line_items %}
+        <tr>
+          <td>{{ line_item.title }}</td>
+          <td>{{ line_item.quantity }}</td>
+          <td>{{ line_item.final_line_price | money }}</td>
+        </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+  <p style="margin-top:1rem">Total {{ order.total_price | money }}</p>
+  {% if order.shipping_address %}
+    <h2 style="margin-top:2rem">Shipping address</h2>
+    <div>{{ order.shipping_address | format_address }}</div>
+  {% endif %}
+  <p style="margin-top:1.5rem"><a href="{{ routes.account_url }}">Back to account</a></p>
+</div>
+
+{% schema %}
+{ "name": "Order", "settings": [] }
+{% endschema %}

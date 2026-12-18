@@ -1,0 +1,21 @@
+<article class="card">
+  <a href="{{ card_product.url }}">
+    <div class="overflow">
+      {% if card_product.featured_image %}
+        {% assign card_alt = card_product.featured_image.alt | default: card_product.title %}
+        {{ card_product.featured_image | image_url: width: 1000 | image_tag: loading: 'lazy', alt: card_alt }}
+      {% else %}
+        {{ 'product-1' | placeholder_svg_tag: 'media' }}
+      {% endif %}
+    </div>
+    <h3>{{ card_product.title }}</h3>
+    {% if card_product.description != blank %}
+      <p>{{ card_product.description | strip_html | truncate: 120 }}</p>
+    {% endif %}
+    <p class="price">
+      {% if card_product.price_varies %}From {% endif %}
+      {{ card_product.price | money }}
+    </p>
+    <span class="linkish">View product</span>
+  </a>
+</article>

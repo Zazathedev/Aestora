@@ -1,0 +1,57 @@
+<section class="section">
+  <div class="wide">
+    <div class="wrap section__head" style="padding:0">
+      <p class="eyebrow">{{ section.settings.eyebrow }}</p>
+      <h2>{{ section.settings.heading }}</h2>
+    </div>
+    <div class="gallery">
+      {% for block in section.blocks %}
+        <figure class="g{{ forloop.index }}" {{ block.shopify_attributes }}>
+          {% if block.settings.image != blank %}
+            {{ block.settings.image | image_url: width: 1600 | image_tag: loading: 'lazy', alt: block.settings.image.alt }}
+          {% else %}
+            <img src="{{ block.settings.fallback | append: '.jpg' | asset_url }}" alt="{{ block.settings.alt | escape }}" loading="lazy">
+          {% endif %}
+        </figure>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Lifestyle gallery",
+  "settings": [
+    { "type": "text", "id": "eyebrow", "label": "Eyebrow", "default": "Landscape" },
+    { "type": "text", "id": "heading", "label": "Heading", "default": "Where the room meets the ground." }
+  ],
+  "blocks": [
+    {
+      "type": "image",
+      "name": "Image",
+      "settings": [
+        { "type": "image_picker", "id": "image", "label": "Image" },
+        { "type": "text", "id": "alt", "label": "Alt text", "default": "Outdoor sauna landscape" },
+        {
+          "type": "select",
+          "id": "fallback",
+          "label": "Fallback image",
+          "default": "hero",
+          "options": [
+            { "value": "hero", "label": "Garden" },
+            { "value": "cabin", "label": "Cabin" },
+            { "value": "plunge", "label": "Plunge" },
+            { "value": "lake", "label": "Lake" },
+            { "value": "interior", "label": "Interior" },
+            { "value": "deck", "label": "Deck" },
+            { "value": "finnish", "label": "Finnish" },
+            { "value": "grain", "label": "Cedar" }
+          ]
+        }
+      ]
+    }
+  ],
+  "max_blocks": 7,
+  "presets": [{ "name": "Lifestyle gallery" }]
+}
+{% endschema %}

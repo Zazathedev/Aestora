@@ -1,0 +1,15 @@
+{
+  "sections": {
+    "main": {
+      "type": "main-page",
+      "settings": {
+        "eyebrow": "Warranty",
+        "intro": "<p>No warranty length has been supplied. Do not imply coverage until the supplier\u2019s terms are in writing and you know who honors them. Publish structure, heater, and electrical terms separately if they differ, and say how a claim starts.</p>",
+        "lede": "A warranty is only as useful as the term you can service."
+      }
+    }
+  },
+  "order": [
+    "main"
+  ]
+}

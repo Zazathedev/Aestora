@@ -1,0 +1,40 @@
+<section class="band">
+  <div class="wrap section">
+    <div class="section__head">
+      <p class="eyebrow">{{ section.settings.eyebrow }}</p>
+      <h2>{{ section.settings.heading }}</h2>
+    </div>
+    <div class="why-grid">
+      {% for block in section.blocks %}
+        <article {{ block.shopify_attributes }}>
+          <p class="num">{{ block.settings.number }}</p>
+          <h3 style="margin-top:0.8rem;font-size:1.6rem;color:var(--deep)">{{ block.settings.title }}</h3>
+          <p style="margin-top:0.7rem">{{ block.settings.text }}</p>
+        </article>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Why AESTORA",
+  "settings": [
+    { "type": "text", "id": "eyebrow", "label": "Eyebrow", "default": "Why AESTORA ESSENTIALS" },
+    { "type": "text", "id": "heading", "label": "Heading", "default": "A purchase this considered deserves plain speech." }
+  ],
+  "blocks": [
+    {
+      "type": "point",
+      "name": "Point",
+      "settings": [
+        { "type": "text", "id": "number", "label": "Number", "default": "01" },
+        { "type": "text", "id": "title", "label": "Title", "default": "Thoughtful craftsmanship" },
+        { "type": "textarea", "id": "text", "label": "Text", "default": "Each product page is built to hold the maker’s real details — seating, materials, heater, and dimensions — so a comparison is calm and specific." }
+      ]
+    }
+  ],
+  "max_blocks": 4,
+  "presets": [{ "name": "Why AESTORA" }]
+}
+{% endschema %}

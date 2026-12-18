@@ -1,0 +1,13 @@
+{
+  "general": {
+    "search": {
+      "search": "Search"
+    },
+    "cart": {
+      "title": "Your cart"
+    },
+    "404": {
+      "title": "This path has not been laid."
+    }
+  }
+}

@@ -1,0 +1,32 @@
+<div class="wrap section">
+  <p class="eyebrow">Search</p>
+  <h1 style="font-size:clamp(2.4rem,4vw,4rem);color:var(--deep)">Find a room, a page, a note.</h1>
+  <form class="search-row" action="{{ routes.search_url }}" method="get" role="search" style="padding-left:0;width:100%;max-width:40rem">
+    <label class="sr" for="search-q">Search</label>
+    <input class="field" id="search-q" type="search" name="q" value="{{ search.terms | escape }}" placeholder="Barrel, warranty, freight">
+    <button class="btn" type="submit">Search</button>
+  </form>
+  {% if search.performed %}
+    {% if search.results_count == 0 %}
+      <p class="empty">No results for “{{ search.terms | escape }}”.</p>
+    {% else %}
+      <div class="grid-3" style="margin-top:2rem">
+        {% for item in search.results %}
+          {% if item.object_type == 'product' %}
+            {% render 'product-card', card_product: item %}
+          {% else %}
+            <a class="card" href="{{ item.url }}">
+              <h3>{{ item.title }}</h3>
+              <p>{{ item.content | strip_html | truncate: 140 }}</p>
+              <span class="linkish">View</span>
+            </a>
+          {% endif %}
+        {% endfor %}
+      </div>
+    {% endif %}
+  {% endif %}
+</div>
+
+{% schema %}
+{ "name": "Search", "settings": [] }
+{% endschema %}

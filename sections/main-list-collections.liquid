@@ -1,0 +1,33 @@
+<header class="page-hero">
+  <div class="wrap">
+    <p class="eyebrow">Our collections</p>
+    <h1>The rooms, and what surrounds them.</h1>
+    <p class="lede">Outdoor saunas, an indoor infrared collection, cold plunges, heaters, and accessories.</p>
+  </div>
+</header>
+<div class="wrap section">
+  <div class="grid-3">
+    {% for collection in collections %}
+      {% unless collection.handle == 'frontpage' %}
+        <a class="card" href="{{ collection.url }}">
+          <div class="overflow">
+            {% if collection.image %}
+              {{ collection.image | image_url: width: 1200 | image_tag: loading: 'lazy', alt: collection.title }}
+            {% else %}
+              <img src="{{ 'hero.jpg' | asset_url }}" alt="" loading="lazy">
+            {% endif %}
+          </div>
+          <h3>{{ collection.title }}</h3>
+          {% if collection.description != blank %}
+            <p>{{ collection.description | strip_html | truncate: 140 }}</p>
+          {% endif %}
+          <span class="linkish">View collection</span>
+        </a>
+      {% endunless %}
+    {% endfor %}
+  </div>
+</div>
+
+{% schema %}
+{ "name": "Collections list", "settings": [] }
+{% endschema %}

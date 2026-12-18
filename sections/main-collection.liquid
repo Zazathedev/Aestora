@@ -1,0 +1,104 @@
+{% assign fallback = 'hero.jpg' %}
+{% case collection.handle %}
+  {% when 'outdoor-saunas' %}{% assign fallback = 'hero.jpg' %}
+  {% when 'outdoor-barrel-saunas' %}{% assign fallback = 'barrel.jpg' %}
+  {% when 'outdoor-cabin-saunas' %}{% assign fallback = 'cabin.jpg' %}
+  {% when 'traditional-finnish-saunas' %}{% assign fallback = 'finnish.jpg' %}
+  {% when 'indoor-infrared-saunas' %}{% assign fallback = 'infrared.jpg' %}
+  {% when 'cold-plunges' %}{% assign fallback = 'plunge.jpg' %}
+  {% when 'sauna-heaters' %}{% assign fallback = 'heater.jpg' %}
+  {% when 'sauna-accessories' %}{% assign fallback = 'accessories.jpg' %}
+{% endcase %}
+
+<header class="banner">
+  {% if collection.image %}
+    {{ collection.image | image_url: width: 2000 | image_tag: alt: collection.image.alt, loading: 'eager' }}
+  {% else %}
+    <img src="{{ fallback | asset_url }}" alt="" width="1792" height="1008">
+  {% endif %}
+  <div class="banner__shade"></div>
+  <div class="banner__content">
+    <p class="eyebrow" style="color:var(--beige)">Collection</p>
+    <h1>{{ collection.title }}</h1>
+    {% if collection.description != blank %}
+      <div class="lede rte">{{ collection.description }}</div>
+    {% endif %}
+  </div>
+</header>
+
+{% paginate collection.products by section.settings.per_page %}
+  <div class="wrap section">
+    <div class="toolbar">
+      <p class="muted">{{ collection.products_count }} {% if collection.products_count == 1 %}piece{% else %}pieces{% endif %}</p>
+      <div style="display:flex;gap:1rem;flex-wrap:wrap;align-items:center">
+        {% if collection.filters.size > 0 %}
+          <form method="get" action="{{ collection.url }}" style="display:flex;gap:0.6rem;flex-wrap:wrap;align-items:center">
+            {% for filter in collection.filters %}
+              {% if filter.type == 'list' or filter.type == 'boolean' %}
+                <details>
+                  <summary class="chip">{{ filter.label }}</summary>
+                  <div style="padding:0.6rem 0">
+                    {% for value in filter.values %}
+                      <label style="display:flex;gap:0.4rem;align-items:center;min-height:2.2rem">
+                        <input type="checkbox" name="{{ value.param_name }}" value="{{ value.value }}" {% if value.active %}checked{% endif %}>
+                        {{ value.label }} ({{ value.count }})
+                      </label>
+                    {% endfor %}
+                  </div>
+                </details>
+              {% elsif filter.type == 'price_range' %}
+                <label class="kicker">From
+                  <input class="field" style="width:6rem" name="{{ filter.min_value.param_name }}" type="number" value="{{ filter.min_value.value | money_without_currency | replace: ',', '' }}" placeholder="{{ filter.range_min | money_without_currency }}">
+                </label>
+                <label class="kicker">To
+                  <input class="field" style="width:6rem" name="{{ filter.max_value.param_name }}" type="number" value="{{ filter.max_value.value | money_without_currency | replace: ',', '' }}" placeholder="{{ filter.range_max | money_without_currency }}">
+                </label>
+              {% endif %}
+            {% endfor %}
+            <input type="hidden" name="sort_by" value="{{ collection.sort_by }}">
+            <button class="btn btn--ghost" type="submit">Apply</button>
+          </form>
+        {% endif %}
+        <label>
+          <span class="sr">Sort</span>
+          <select class="sort" data-sort aria-label="Sort">
+            {% for option in collection.sort_options %}
+              <option value="{{ option.value }}" {% if option.value == collection.sort_by %}selected{% endif %}>{{ option.name }}</option>
+            {% endfor %}
+          </select>
+        </label>
+      </div>
+    </div>
+
+    {% if collection.products_count == 0 %}
+      <p class="empty">This collection is empty. Add products in Shopify, or clear a filter.</p>
+    {% else %}
+      <div class="grid-3" style="margin-top:2rem">
+        {% for product in collection.products %}
+          {% render 'product-card', card_product: product %}
+        {% endfor %}
+      </div>
+    {% endif %}
+
+    {% if paginate.pages > 1 %}
+      <nav class="pagination" aria-label="Pagination">
+        {% if paginate.previous %}
+          <a href="{{ paginate.previous.url }}">Previous</a>
+        {% endif %}
+        <span>Page {{ paginate.current_page }} of {{ paginate.pages }}</span>
+        {% if paginate.next %}
+          <a href="{{ paginate.next.url }}">Next</a>
+        {% endif %}
+      </nav>
+    {% endif %}
+  </div>
+{% endpaginate %}
+
+{% schema %}
+{
+  "name": "Collection",
+  "settings": [
+    { "type": "range", "id": "per_page", "label": "Products per page", "min": 6, "max": 24, "step": 3, "default": 12 }
+  ]
+}
+{% endschema %}
