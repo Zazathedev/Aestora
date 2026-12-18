@@ -1,6 +1,10 @@
 # AESTORA ESSENTIALS — Outdoor Wellness
 
-Shopify Online Store 2.0 theme. Upload this zip in **Online Store → Themes → Add theme → Upload zip**. The zip root is the theme. Do not nest it in another folder.
+Shopify Online Store 2.0 theme.
+
+**Upload a zip:** Online Store → Themes → Add theme → Upload zip. The zip root is the theme. Do not nest it in another folder.
+
+**Connect from GitHub:** Shopify only accepts a branch when `layout`, `config`, `templates`, `sections`, `snippets`, `assets`, and `locales` are at the root of that branch. They are. In the theme library choose Add theme → Connect from GitHub → this repository → branch `main`. Do not look for a `shopify-theme` subfolder. Other folders in the repository belong to the preview site and are ignored by Shopify.
 
 ## Before you sell
 
