@@ -1,0 +1,15 @@
+{
+  "sections": {
+    "main": {
+      "type": "main-page",
+      "settings": {
+        "eyebrow": "Terms",
+        "intro": "<p>Do not publish this as your terms. Have counsel write the agreement: when a contract is formed, pricing errors, title and risk of loss for freight, any residential-only limit, and how disputes are handled. Paste the final text into Shopify admin policies as well.</p>",
+        "lede": "The terms of sale should match the way you actually sell."
+      }
+    }
+  },
+  "order": [
+    "main"
+  ]
+}

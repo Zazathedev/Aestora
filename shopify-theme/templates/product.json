@@ -1,0 +1,88 @@
+{
+  "sections": {
+    "main": {
+      "type": "main-product",
+      "settings": {},
+      "blocks": {
+        "title": {
+          "type": "title",
+          "settings": {}
+        },
+        "price": {
+          "type": "price",
+          "settings": {}
+        },
+        "excerpt": {
+          "type": "excerpt",
+          "settings": {}
+        },
+        "buy": {
+          "type": "buy",
+          "settings": {}
+        },
+        "support": {
+          "type": "support",
+          "settings": {}
+        },
+        "description": {
+          "type": "description",
+          "settings": {}
+        },
+        "specs": {
+          "type": "specs",
+          "settings": {}
+        },
+        "q1": {
+          "type": "questions",
+          "settings": {
+            "question": "What should I confirm before I order?",
+            "answer": "<p>Seating, dimensions, heater type, electrical needs, and the base the unit requires. Add those as metafields when your supplier provides them.</p>"
+          }
+        },
+        "q2": {
+          "type": "questions",
+          "settings": {
+            "question": "Is installation included?",
+            "answer": "<p>Not unless this product says so. Plan for a level base and, where a heater needs power, a licensed electrician.</p>"
+          }
+        },
+        "q3": {
+          "type": "questions",
+          "settings": {
+            "question": "How does delivery work?",
+            "answer": "<p>Large saunas are freight. Coverage and lead time must be published on the shipping policy and, when you know them, on this product.</p>"
+          }
+        }
+      },
+      "block_order": [
+        "title",
+        "price",
+        "excerpt",
+        "buy",
+        "support",
+        "description",
+        "specs",
+        "q1",
+        "q2",
+        "q3"
+      ]
+    },
+    "related": {
+      "type": "related-products",
+      "settings": {}
+    },
+    "reviews": {
+      "type": "reviews",
+      "settings": {
+        "heading": "Reviews",
+        "empty_heading": "No reviews are shown until they are real.",
+        "empty_text": "Genuine customer reviews appear here through a Shopify reviews app. This theme does not invent names, stars, or quotations."
+      }
+    }
+  },
+  "order": [
+    "main",
+    "related",
+    "reviews"
+  ]
+}

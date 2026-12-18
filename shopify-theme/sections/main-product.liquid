@@ -1,0 +1,173 @@
+<section class="product">
+  <div class="wrap product__grid">
+    <div>
+      {% if product.media.size > 0 %}
+        {% assign featured = product.selected_or_first_available_variant.featured_media | default: product.featured_media %}
+        <img
+          data-main-photo
+          src="{{ featured | image_url: width: 1600 }}"
+          alt="{{ featured.alt | escape }}"
+          width="1600"
+          height="1066"
+        >
+        {% if product.media.size > 1 %}
+          <div class="thumbs">
+            {% for media in product.media %}
+              <button
+                type="button"
+                data-thumb
+                data-media-id="{{ media.id }}"
+                aria-label="Photograph {{ forloop.index }}"
+                {% if media.id == featured.id %}aria-current="true"{% else %}aria-current="false"{% endif %}
+              >
+                {{ media.preview_image | image_url: width: 360 | image_tag: loading: 'lazy', alt: media.alt }}
+              </button>
+            {% endfor %}
+          </div>
+        {% endif %}
+      {% else %}
+        {{ 'product-1' | placeholder_svg_tag: 'media' }}
+      {% endif %}
+      <p class="muted" style="margin-top:0.7rem">Use your supplier’s product photographs here. Lifestyle images elsewhere in the theme are art direction, not a packing photo.</p>
+    </div>
+    <div>
+      {% for block in section.blocks %}
+        {% case block.type %}
+          {% when '@app' %}
+            <div {{ block.shopify_attributes }}>{% render block %}</div>
+          {% when 'title' %}
+            <h1 {{ block.shopify_attributes }}>{{ product.title }}</h1>
+          {% when 'price' %}
+            <p class="money" data-product-price {{ block.shopify_attributes }}>{{ product.selected_or_first_available_variant.price | money }}</p>
+          {% when 'excerpt' %}
+            {% if product.description != blank %}
+              <div class="rte" style="margin-top:1rem" {{ block.shopify_attributes }}>{{ product.description | strip_html | truncate: 280 }}</div>
+            {% endif %}
+          {% when 'buy' %}
+            <div {{ block.shopify_attributes }}>
+              {% form 'product', product, id: 'ProductForm', class: 'product-form' %}
+                {% if product.has_only_default_variant %}
+                  <input type="hidden" name="id" value="{{ product.selected_or_first_available_variant.id }}">
+                {% else %}
+                  <label class="kicker" for="Variant-{{ section.id }}" style="display:block;margin-top:1.4rem">Configuration</label>
+                  <select class="field" id="Variant-{{ section.id }}" name="id" data-variant-select>
+                    {% for variant in product.variants %}
+                      <option
+                        value="{{ variant.id }}"
+                        {% if variant == product.selected_or_first_available_variant %}selected{% endif %}
+                        {% unless variant.available %}disabled{% endunless %}
+                      >
+                        {{ variant.title }} — {{ variant.price | money }}{% unless variant.available %} — Sold out{% endunless %}
+                      </option>
+                    {% endfor %}
+                  </select>
+                {% endif %}
+                <div class="qty" style="margin-top:1rem">
+                  <span class="kicker">Quantity</span>
+                  <button type="button" data-qty-input="-1" aria-label="Decrease quantity">−</button>
+                  <input type="number" name="quantity" value="1" min="1" aria-label="Quantity" style="width:3.2rem;text-align:center;border:0;border-bottom:1px solid var(--line);background:transparent">
+                  <button type="button" data-qty-input="1" aria-label="Increase quantity">+</button>
+                </div>
+                <button class="btn btn--block" style="margin-top:1.2rem" type="submit" name="add" data-add-to-cart {% unless product.selected_or_first_available_variant.available %}disabled{% endunless %}>
+                  {% if product.selected_or_first_available_variant.available %}Add to cart{% else %}Sold out{% endif %}
+                </button>
+                <button class="btn btn--ghost btn--block" style="margin-top:0.6rem" type="button" data-buy-now {% unless product.selected_or_first_available_variant.available %}disabled{% endunless %}>
+                  Buy now
+                </button>
+              {% endform %}
+            </div>
+          {% when 'support' %}
+            <div class="support" {{ block.shopify_attributes }}>
+              {{ block.settings.text }}
+              <p style="margin-top:0.7rem">
+                <a href="{{ block.settings.contact | default: '/pages/contact' }}">Contact</a>
+                · <a href="/pages/shipping-policy">Shipping</a>
+                · <a href="/pages/returns">Returns</a>
+                · <a href="/pages/warranty">Warranty</a>
+              </p>
+            </div>
+          {% when 'description' %}
+            {% if product.description != blank %}
+              <div class="rte" style="margin-top:2rem" {{ block.shopify_attributes }}>
+                <h2>Description</h2>
+                {{ product.description }}
+              </div>
+            {% endif %}
+          {% when 'specs' %}
+            <div style="margin-top:2rem" {{ block.shopify_attributes }}>
+              <h2>Specifications</h2>
+              {% assign keys = 'seating_capacity,wood_material,heater_specifications,temperature,dimensions,installation,shipping_information,warranty_information' | split: ',' %}
+              {% assign labels = 'Seating,Wood material,Heater,Temperature,Dimensions,Installation,Shipping,Warranty' | split: ',' %}
+              {% assign shown = false %}
+              <table class="specs">
+                <tbody>
+                  {% for key in keys %}
+                    {% assign field = product.metafields.custom[key] %}
+                    {% if field != blank %}
+                      {% assign shown = true %}
+                      <tr>
+                        <th scope="row">{{ labels[forloop.index0] }}</th>
+                        <td>{{ field.value | default: field }}</td>
+                      </tr>
+                    {% endif %}
+                  {% endfor %}
+                </tbody>
+              </table>
+              {% unless shown %}
+                <p class="muted" style="margin-top:0.8rem">Specifications appear here when you add them as product metafields in the custom namespace. This theme does not invent dimensions, heater ratings, or warranty terms.</p>
+              {% endunless %}
+            </div>
+          {% when 'questions' %}
+            <div style="margin-top:1.5rem" {{ block.shopify_attributes }}>
+              <details class="acc">
+                <summary>{{ block.settings.question }} <span aria-hidden="true">+</span></summary>
+                <div class="rte">{{ block.settings.answer }}</div>
+              </details>
+            </div>
+        {% endcase %}
+      {% endfor %}
+    </div>
+  </div>
+  <div class="sticky-atc">
+    <p class="money" data-product-price style="margin:0;font-size:1.6rem">{{ product.selected_or_first_available_variant.price | money }}</p>
+    <button class="btn" type="submit" form="ProductForm">Add to cart</button>
+  </div>
+  <script type="application/json" data-product-json>{{ product | json }}</script>
+</section>
+
+{% schema %}
+{
+  "name": "Product",
+  "settings": [],
+  "blocks": [
+    { "type": "@app" },
+    { "type": "title", "name": "Title", "settings": [] },
+    { "type": "price", "name": "Price", "settings": [] },
+    { "type": "excerpt", "name": "Short description", "settings": [] },
+    { "type": "buy", "name": "Purchase", "settings": [] },
+    {
+      "type": "support",
+      "name": "Delivery note",
+      "settings": [
+        {
+          "type": "richtext",
+          "id": "text",
+          "label": "Text",
+          "default": "<p>Large pieces ship by freight within the United States. Publish the lead time on this product and on your shipping policy before you promise a date.</p>"
+        },
+        { "type": "url", "id": "contact", "label": "Contact link" }
+      ]
+    },
+    { "type": "description", "name": "Description", "settings": [] },
+    { "type": "specs", "name": "Specifications", "settings": [] },
+    {
+      "type": "questions",
+      "name": "Question",
+      "settings": [
+        { "type": "text", "id": "question", "label": "Question", "default": "What should I confirm before I order?" },
+        { "type": "richtext", "id": "answer", "label": "Answer", "default": "<p>Seating, dimensions, heater type, electrical needs, and the base the unit requires. Those details belong in the specifications once your supplier provides them.</p>" }
+      ]
+    }
+  ]
+}
+{% endschema %}

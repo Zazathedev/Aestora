@@ -1,0 +1,33 @@
+<div class="wrap section">
+  <p class="eyebrow">Account</p>
+  <h1 style="font-size:clamp(2.4rem,4vw,4rem);color:var(--deep)">{{ customer.name }}</h1>
+  <p style="margin-top:0.8rem">
+    <a href="{{ routes.account_addresses_url }}">Addresses</a>
+    · <a href="{{ routes.account_logout_url }}">Log out</a>
+  </p>
+  <h2 style="margin-top:2rem">Orders</h2>
+  {% if customer.orders.size == 0 %}
+    <p class="empty">No orders yet.</p>
+  {% else %}
+    <table class="plain">
+      <thead>
+        <tr><th>Order</th><th>Date</th><th>Payment</th><th>Fulfillment</th><th>Total</th></tr>
+      </thead>
+      <tbody>
+        {% for order in customer.orders %}
+          <tr>
+            <td><a href="{{ order.customer_url }}">{{ order.name }}</a></td>
+            <td>{{ order.created_at | date: '%b %d, %Y' }}</td>
+            <td>{{ order.financial_status_label }}</td>
+            <td>{{ order.fulfillment_status_label }}</td>
+            <td>{{ order.total_price | money }}</td>
+          </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  {% endif %}
+</div>
+
+{% schema %}
+{ "name": "Account", "settings": [] }
+{% endschema %}

@@ -1,0 +1,38 @@
+{
+  "url": "http://127.0.0.1:8081/",
+  "viewports": {
+    "desktop": {
+      "width": 1280,
+      "height": 800,
+      "status": 200,
+      "title": "AESTORA ESSENTIALS — Outdoor Wellness",
+      "hasCanvas": false,
+      "bodyTextLen": 4201,
+      "bodyTextHash": "46e104f757d0373118c12a9fda2702582dfd3c98b9a23acfa52a1a8fdfea7486",
+      "bodyTextPrefix": "Skip to content Outdoor wellness for the home · United States AE",
+      "horizontalOverflow": false,
+      "consoleErrors": [],
+      "pageErrors": [],
+      "screenshot": "/workspace/screenshots/app-builder-built.png"
+    },
+    "mobile": {
+      "width": 390,
+      "height": 844,
+      "status": 200,
+      "title": "AESTORA ESSENTIALS — Outdoor Wellness",
+      "hasCanvas": false,
+      "bodyTextLen": 4142,
+      "bodyTextHash": "4fbb5dd63acf655813112f20ddc5284164234e112d2508f5fd9984253db4bb17",
+      "bodyTextPrefix": "Skip to content Outdoor wellness for the home · United States Op",
+      "horizontalOverflow": false,
+      "consoleErrors": [],
+      "pageErrors": [],
+      "screenshot": "/workspace/screenshots/app-builder-built-mobile.png"
+    }
+  },
+  "brandWarnings": [],
+  "authWarnings": [],
+  "verdictFile": "/workspace/screenshots/app-builder-built.json",
+  "divergesFromBaseline": false,
+  "baselineReasons": []
+}

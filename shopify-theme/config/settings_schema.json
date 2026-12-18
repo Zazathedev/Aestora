@@ -1,0 +1,24 @@
+[
+  {
+    "name": "theme_info",
+    "theme_name": "AESTORA ESSENTIALS",
+    "theme_version": "1.0.0",
+    "theme_author": "AESTORA ESSENTIALS",
+    "theme_documentation_url": "https://help.shopify.com/manual/online-store/themes",
+    "theme_support_url": "https://help.shopify.com/manual/online-store/themes"
+  },
+  {
+    "name": "Colors",
+    "settings": [
+      { "type": "color", "id": "color_forest", "label": "Forest green", "default": "#344638" },
+      { "type": "color", "id": "color_deep", "label": "Deep forest", "default": "#26352B" },
+      { "type": "color", "id": "color_cedar", "label": "Natural cedar", "default": "#B8895B" },
+      { "type": "color", "id": "color_warm", "label": "Warm cedar", "default": "#A87549" },
+      { "type": "color", "id": "color_ink", "label": "Charcoal", "default": "#262626" },
+      { "type": "color", "id": "color_beige", "label": "Warm beige", "default": "#E8DDC8" },
+      { "type": "color", "id": "color_ivory", "label": "Soft ivory", "default": "#F7F4EC" },
+      { "type": "color", "id": "color_cream", "label": "Cream white", "default": "#FCFAF5" },
+      { "type": "color", "id": "color_mute", "label": "Muted grey", "default": "#77766F" }
+    ]
+  }
+]

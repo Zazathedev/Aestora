@@ -1,0 +1,19 @@
+<article>
+  <header class="page-hero">
+    <div class="wrap">
+      <a class="linkish" href="{{ blog.url }}">Journal</a>
+      <h1 style="margin-top:0.8rem">{{ article.title }}</h1>
+      <p class="muted" style="margin-top:0.6rem">{{ article.published_at | date: '%B %d, %Y' }}</p>
+    </div>
+  </header>
+  {% if article.image %}
+    {{ article.image | image_url: width: 2000 | image_tag: alt: article.image.alt, loading: 'eager' }}
+  {% endif %}
+  <div class="wrap section rte prose">
+    {{ article.content }}
+  </div>
+</article>
+
+{% schema %}
+{ "name": "Article", "settings": [] }
+{% endschema %}

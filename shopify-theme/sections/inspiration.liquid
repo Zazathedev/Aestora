@@ -1,0 +1,36 @@
+<section class="band-deep">
+  <div class="split split--flip">
+    <div class="split__media">
+      {% if section.settings.image != blank %}
+        {{ section.settings.image | image_url: width: 1800 | image_tag: loading: 'lazy', alt: section.settings.image.alt }}
+      {% else %}
+        <img src="{{ 'lake.jpg' | asset_url }}" alt="A small sauna on a lake shore at sunset" width="1792" height="1008" loading="lazy">
+      {% endif %}
+    </div>
+    <div class="split__copy">
+      <div>
+        <p class="eyebrow" style="color:var(--cedar)">{{ section.settings.eyebrow }}</p>
+        <h2 style="color:var(--cream);margin-top:0.6rem">{{ section.settings.heading }}</h2>
+        <div class="rte" style="margin-top:1rem;color:var(--beige)">{{ section.settings.text }}</div>
+        {% if section.settings.button_label != blank %}
+          <a class="btn btn--ivory" style="margin-top:1.6rem" href="{{ section.settings.button_link | default: '/blogs/news' }}">{{ section.settings.button_label }}</a>
+        {% endif %}
+      </div>
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Inspiration",
+  "settings": [
+    { "type": "image_picker", "id": "image", "label": "Image" },
+    { "type": "text", "id": "eyebrow", "label": "Eyebrow", "default": "Inspiration" },
+    { "type": "text", "id": "heading", "label": "Heading", "default": "Make room for wellness." },
+    { "type": "richtext", "id": "text", "label": "Text", "default": "<p>An outdoor sauna changes the way a property is used. The hot room becomes a reason to step outside — morning, evening, in weather — and the garden becomes part of the ritual rather than a view from a window.</p><p>Place it where you will walk to it. Give the cold plunge a surface that can hold it. Leave the rest of the landscape alone.</p>" },
+    { "type": "text", "id": "button_label", "label": "Button", "default": "Read the journal" },
+    { "type": "url", "id": "button_link", "label": "Button link" }
+  ],
+  "presets": [{ "name": "Inspiration" }]
+}
+{% endschema %}

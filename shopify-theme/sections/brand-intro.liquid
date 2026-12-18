@@ -1,0 +1,36 @@
+<section class="band-ivory">
+  <div class="split">
+    <div class="split__media">
+      {% if section.settings.image != blank %}
+        {{ section.settings.image | image_url: width: 1600 | image_tag: loading: 'lazy', alt: section.settings.image.alt }}
+      {% else %}
+        <img src="{{ 'grain.jpg' | asset_url }}" alt="Close view of milled cedar" width="1728" height="1152" loading="lazy">
+      {% endif %}
+    </div>
+    <div class="split__copy">
+      <div>
+        <p class="eyebrow">{{ section.settings.eyebrow }}</p>
+        <h2 style="margin-top:0.6rem">{{ section.settings.heading }}</h2>
+        <div class="rte" style="margin-top:1.2rem">{{ section.settings.text }}</div>
+        {% if section.settings.button_label != blank %}
+          <a class="btn" style="margin-top:1.6rem" href="{{ section.settings.button_link | default: '/pages/about' }}">{{ section.settings.button_label }}</a>
+        {% endif %}
+      </div>
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Brand introduction",
+  "settings": [
+    { "type": "image_picker", "id": "image", "label": "Image" },
+    { "type": "text", "id": "eyebrow", "label": "Eyebrow", "default": "The house" },
+    { "type": "text", "id": "heading", "label": "Heading", "default": "Designed for the art of unwinding." },
+    { "type": "richtext", "id": "text", "label": "Text", "default": "<p>AESTORA ESSENTIALS is a premium outdoor wellness destination for people making a private place to return to — heat, cold, cedar, and landscape, held in a quiet order.</p><p>Nature. Warmth. Reconnection. The collection is edited, not crowded: outdoor saunas, indoor infrared rooms, cold plunges, and the few objects a ritual needs.</p>" },
+    { "type": "text", "id": "button_label", "label": "Button", "default": "Our story" },
+    { "type": "url", "id": "button_link", "label": "Button link" }
+  ],
+  "presets": [{ "name": "Brand introduction" }]
+}
+{% endschema %}

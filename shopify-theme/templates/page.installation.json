@@ -1,0 +1,15 @@
+{
+  "sections": {
+    "main": {
+      "type": "main-page",
+      "settings": {
+        "eyebrow": "Before the crate arrives",
+        "intro": "<p>AESTORA ESSENTIALS does not state that installation is included.</p><h2>Confirm the unit</h2><p>Seating, outside dimensions, weight, door swing, heater type, and clearances.</p><h2>Prepare the site</h2><p>The base should be level and able to carry the finished weight. Think about drainage and the path from the truck.</p><h2>Power and flame</h2><p>Electric heaters and infrared panels need a circuit sized to the unit, by a licensed electrician. A wood-fired stove needs the flue the manufacturer draws.</p><h2>First heat</h2><p>Follow the maker\u2019s curing instructions. Ventilate the house if the room is indoors.</p>",
+        "lede": "A general order of operations. The manufacturer\u2019s manual overrides this page."
+      }
+    }
+  },
+  "order": [
+    "main"
+  ]
+}

@@ -1,0 +1,42 @@
+<section class="band-ivory">
+  <div class="wrap section faq-layout">
+    <div>
+      <p class="eyebrow">{{ section.settings.eyebrow }}</p>
+      <h2>{{ section.settings.heading }}</h2>
+      {% if section.settings.button_label != blank %}
+        <a class="btn" style="margin-top:1.5rem" href="{{ section.settings.button_link | default: '/pages/faq' }}">{{ section.settings.button_label }}</a>
+      {% endif %}
+    </div>
+    <div>
+      {% for block in section.blocks %}
+        <details class="acc" {{ block.shopify_attributes }}>
+          <summary>{{ block.settings.question }} <span aria-hidden="true" style="color:var(--cedar)">+</span></summary>
+          <div class="rte">{{ block.settings.answer }}</div>
+        </details>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "FAQ",
+  "settings": [
+    { "type": "text", "id": "eyebrow", "label": "Eyebrow", "default": "Questions" },
+    { "type": "text", "id": "heading", "label": "Heading", "default": "Before you decide." },
+    { "type": "text", "id": "button_label", "label": "Button", "default": "All questions" },
+    { "type": "url", "id": "button_link", "label": "Button link" }
+  ],
+  "blocks": [
+    {
+      "type": "question",
+      "name": "Question",
+      "settings": [
+        { "type": "text", "id": "question", "label": "Question", "default": "What kinds of saunas are in the collection?" },
+        { "type": "richtext", "id": "answer", "label": "Answer", "default": "<p>Outdoor barrel saunas, outdoor cabin saunas, traditional Finnish saunas, and indoor infrared saunas, with cold plunges, heaters, and accessories alongside them.</p>" }
+      ]
+    }
+  ],
+  "presets": [{ "name": "FAQ" }]
+}
+{% endschema %}

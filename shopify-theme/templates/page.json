@@ -1,0 +1,14 @@
+{
+  "sections": {
+    "main": {
+      "type": "main-page",
+      "settings": {
+        "eyebrow": "AESTORA ESSENTIALS",
+        "intro": "<p>Add the page in Shopify admin. Whatever you write here is what customers read.</p>"
+      }
+    }
+  },
+  "order": [
+    "main"
+  ]
+}

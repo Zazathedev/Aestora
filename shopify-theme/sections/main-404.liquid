@@ -1,0 +1,13 @@
+<div class="wrap section" style="padding-top:6rem;padding-bottom:6rem">
+  <p class="eyebrow">404</p>
+  <h1 style="font-size:clamp(2.6rem,5vw,4.4rem);color:var(--deep);max-width:12ch">This path has not been laid.</h1>
+  <p class="lede">The page is missing, or it has not been published. The collection is still here.</p>
+  <div class="actions">
+    <a class="btn" href="{{ routes.root_url }}">Home</a>
+    <a class="btn btn--ghost" href="{{ routes.collections_url }}">Collections</a>
+  </div>
+</div>
+
+{% schema %}
+{ "name": "404", "settings": [] }
+{% endschema %}

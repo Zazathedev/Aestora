@@ -1,0 +1,23 @@
+<div class="wrap" style="padding-bottom:4rem">
+  {% form 'contact', class: 'form' %}
+    {% if form.posted_successfully? %}
+      <p class="note">Thank you. Your message has been sent to the store.</p>
+    {% endif %}
+    {{ form.errors | default_errors }}
+    <label class="stack">Name
+      <input class="field" type="text" name="contact[name]" autocomplete="name" value="{{ form.name }}">
+    </label>
+    <label class="stack">Email
+      <input class="field" required type="email" name="contact[email]" autocomplete="email" value="{{ form.email }}">
+    </label>
+    <label class="stack">Message
+      <textarea class="field" required name="contact[body]">{{ form.body }}</textarea>
+    </label>
+    <button class="btn" type="submit">Send</button>
+    <p class="muted">Add the address customers should use in the page content. This form delivers to your Shopify store contact inbox.</p>
+  {% endform %}
+</div>
+
+{% schema %}
+{ "name": "Contact form", "settings": [] }
+{% endschema %}

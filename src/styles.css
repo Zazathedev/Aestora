@@ -1,0 +1,259 @@
+@import "tailwindcss";
+@import "@fontsource/cormorant-garamond/400.css";
+@import "@fontsource/cormorant-garamond/500.css";
+@import "@fontsource/cormorant-garamond/600.css";
+@import "@fontsource/cormorant-garamond/500-italic.css";
+@import "@fontsource/inter/400.css";
+@import "@fontsource/inter/500.css";
+@import "@fontsource/inter/600.css";
+
+@theme {
+  --color-forest: #344638;
+  --color-deep: #26352b;
+  --color-cedar: #b8895b;
+  --color-warm: #a87549;
+  --color-ink: #262626;
+  --color-beige: #e8ddc8;
+  --color-ivory: #f7f4ec;
+  --color-cream: #fcfaf5;
+  --color-mute: #77766f;
+  --color-line: #e3d9c6;
+  --color-foam: #f3eee3;
+
+  --font-serif: "Cormorant Garamond", "Iowan Old Style", Palatino, serif;
+  --font-sans: "Inter", "Avenir Next", system-ui, sans-serif;
+
+  --tracking-logo: 0.34em;
+  --tracking-brand: 0.28em;
+  --tracking-ui: 0.18em;
+
+  --text-micro: 0.6875rem;
+  --text-micro--line-height: 1.45;
+  --text-eyebrow: 0.75rem;
+  --text-eyebrow--line-height: 1.4;
+  --text-display: clamp(3rem, 6.6vw, 6.25rem);
+  --text-display--line-height: 0.92;
+  --text-title: clamp(2.35rem, 4.2vw, 4.4rem);
+  --text-title--line-height: 1;
+  --text-section: clamp(2rem, 3.2vw, 3.35rem);
+  --text-section--line-height: 1.05;
+
+  --aspect-cinema: 16 / 9;
+  --aspect-photo: 3 / 2;
+  --aspect-portrait: 4 / 5;
+
+  --radius-sm: 2px;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+  body {
+    background: var(--color-cream);
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+    line-height: 1.6;
+    text-wrap: pretty;
+    overflow-x: clip;
+  }
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-family: var(--font-serif);
+    font-weight: 500;
+    text-wrap: balance;
+  }
+  button:not(:disabled),
+  [role="button"]:not(:disabled) {
+    cursor: pointer;
+  }
+  ::selection {
+    background: var(--color-forest);
+    color: var(--color-cream);
+  }
+  summary {
+    list-style: none;
+  }
+  summary::-webkit-details-marker {
+    display: none;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+}
+
+@layer components {
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    min-height: 2.85rem;
+    padding-inline: 1.4rem;
+    background: var(--color-forest);
+    color: var(--color-cream);
+    border: 1px solid var(--color-forest);
+    font-size: 0.68rem;
+    font-weight: 500;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    transition: background 180ms ease, color 180ms ease, border-color 180ms ease;
+  }
+  .btn:hover {
+    background: var(--color-deep);
+    border-color: var(--color-deep);
+  }
+  .btn:disabled {
+    opacity: 0.45;
+    cursor: not-allowed;
+  }
+  .btn-ghost {
+    background: transparent;
+    color: var(--color-forest);
+  }
+  .btn-ghost:hover {
+    background: var(--color-forest);
+    color: var(--color-cream);
+  }
+  .btn-ivory {
+    background: transparent;
+    color: var(--color-cream);
+    border-color: color-mix(in srgb, var(--color-cream) 70%, transparent);
+  }
+  .btn-ivory:hover {
+    background: var(--color-cream);
+    color: var(--color-deep);
+    border-color: var(--color-cream);
+  }
+  .btn-deep {
+    background: var(--color-deep);
+    border-color: var(--color-deep);
+    color: var(--color-cream);
+  }
+  .eyebrow {
+    font-size: 0.7rem;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: var(--color-warm);
+  }
+  .field {
+    width: 100%;
+    background: transparent;
+    border: 0;
+    border-bottom: 1px solid var(--color-line);
+    padding: 0.85rem 0;
+    color: var(--color-ink);
+    font-size: 1rem;
+    border-radius: 0;
+  }
+  .field::placeholder {
+    color: var(--color-mute);
+  }
+  .field:focus {
+    outline: none;
+    border-color: var(--color-forest);
+  }
+  .field-light {
+    color: var(--color-cream);
+    border-bottom-color: color-mix(in srgb, var(--color-cream) 35%, transparent);
+  }
+  .field-light::placeholder {
+    color: color-mix(in srgb, var(--color-cream) 55%, transparent);
+  }
+  .skip-link {
+    position: absolute;
+    left: 1rem;
+    top: -4rem;
+    z-index: 80;
+    background: var(--color-forest);
+    color: var(--color-cream);
+    padding: 0.6rem 1rem;
+  }
+  .skip-link:focus {
+    top: 1rem;
+  }
+  .prose-brand h2 {
+    font-size: clamp(1.8rem, 2.4vw, 2.4rem);
+    margin-top: 2.4rem;
+    color: var(--color-deep);
+  }
+  .prose-brand p + p,
+  .prose-brand ul + p,
+  .prose-brand p + ul,
+  .prose-brand h2 + p {
+    margin-top: 0.9rem;
+  }
+  .prose-brand ul {
+    margin-top: 0.8rem;
+    padding-left: 1.1rem;
+    list-style: disc;
+  }
+  .prose-brand li + li {
+    margin-top: 0.35rem;
+  }
+  .gallery {
+    display: grid;
+    gap: 0.7rem;
+    grid-template-columns: 1fr 1fr;
+  }
+  .gallery figure {
+    position: relative;
+    overflow: hidden;
+    background: var(--color-beige);
+    min-height: 11rem;
+  }
+  .gallery img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    position: absolute;
+    inset: 0;
+  }
+  .gallery .g1 {
+    grid-column: 1 / -1;
+    aspect-ratio: 16 / 9;
+  }
+  @media (min-width: 1024px) {
+    .gallery {
+      grid-template-columns: 1.35fr 1fr 1fr;
+      grid-template-rows: 16rem 16rem 14rem;
+      gap: 0.9rem;
+    }
+    .gallery figure {
+      min-height: 0;
+      aspect-ratio: auto;
+    }
+    .gallery .g1 {
+      grid-column: 1;
+      grid-row: 1 / span 2;
+      aspect-ratio: auto;
+    }
+    .gallery .g2 { grid-column: 2; grid-row: 1; }
+    .gallery .g3 { grid-column: 3; grid-row: 1; }
+    .gallery .g4 { grid-column: 2 / span 2; grid-row: 2; }
+    .gallery .g5 { grid-column: 1; grid-row: 3; }
+    .gallery .g6 { grid-column: 2; grid-row: 3; }
+    .gallery .g7 { grid-column: 3; grid-row: 3; }
+  }
+}
+
+@utility wrap {
+  width: min(100% - 2.5rem, 80rem);
+  margin-inline: auto;
+}
+
+@utility wrap-wide {
+  width: min(100% - 2rem, 92rem);
+  margin-inline: auto;
+}

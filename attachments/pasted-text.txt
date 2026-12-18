@@ -1,0 +1,560 @@
+MASTER PROMPT: BUILD A COMPLETE SHOPIFY THEME FOR AESTORA ESSENTIALS
+
+Act as an elite luxury e-commerce brand designer, Shopify Online Store 2.0 developer, UX strategist and conversion optimisation specialist.
+
+Your task is to design and develop a complete, premium Shopify website for my brand:
+
+AESTORA ESSENTIALS
+
+OUTDOOR WELLNESS
+
+Brand tagline: Nature. Warmth. Reconnection.
+
+The business targets the United States market and specialises in premium outdoor saunas and luxury wellness products.
+
+This is a high-ticket e-commerce business. Our target average order value is approximately $3,000–$5,000.
+
+I want a sophisticated, established luxury brand aesthetic. The website must not look like a generic dropshipping store or a cheap Shopify template.
+
+Use the attached reference images as the primary visual inspiration for the colour palette, cedar wood atmosphere, natural outdoor environments and overall design direction.
+
+---
+
+1. BRAND IDENTITY
+
+Official brand name: AESTORA ESSENTIALS
+
+Brand descriptor: OUTDOOR WELLNESS
+
+Tagline: Nature. Warmth. Reconnection.
+
+Brand positioning:
+
+AESTORA ESSENTIALS represents premium outdoor wellness, bringing together natural materials, thoughtful craftsmanship and the experience of creating a private wellness sanctuary at home.
+
+The brand should communicate:
+
+- Premium craftsmanship
+- Natural cedar wood
+- Scandinavian-inspired outdoor living
+- Luxury wellness experiences
+- Relaxation and reconnection with nature
+- Modern architectural design
+- Comfort and exclusivity
+- Timeless design and quality
+
+The official brand name must always be written as AESTORA ESSENTIALS wherever the full brand name is required.
+
+Do not rename, abbreviate or replace the brand with another name.
+
+2. COLOUR PALETTE
+
+Use the following exact colours throughout the entire website.
+
+Colour| Hex code
+Forest Green| #344638
+Deep Forest| #26352B
+Natural Cedar| #B8895B
+Warm Cedar| #A87549
+Charcoal| #262626
+Warm Beige| #E8DDC8
+Soft Ivory| #F7F4EC
+Cream White| #FCFAF5
+Muted Grey| #77766F
+
+Colour application:
+
+- Forest Green: Primary brand colour, navigation accents, buttons and important sections.
+- Deep Forest: Footer, premium banners and dark backgrounds.
+- Natural Cedar: Subtle highlights, borders and decorative details.
+- Warm Cedar: Secondary accents and natural wood-inspired elements.
+- Warm Beige: Product information backgrounds and secondary sections.
+- Soft Ivory and Cream White: Main website backgrounds.
+- Charcoal: Headings and body text.
+- Muted Grey: Supporting text and secondary information.
+
+Do not use black-and-gold luxury styling, neon colours, bright gradients or excessive decorative effects.
+
+Maintain excellent colour contrast and consistency.
+
+3. LOGO AND TYPOGRAPHY
+
+Create a refined text-based logo concept.
+
+The primary logo must display:
+
+AESTORA
+ESSENTIALS
+
+OUTDOOR WELLNESS
+
+Logo requirements:
+
+- Elegant uppercase typography.
+- Premium letter spacing.
+- Minimalist appearance.
+- Sophisticated serif or modern luxury typography.
+- Forest-green or charcoal logo on light backgrounds.
+- Ivory logo on dark forest-green backgrounds.
+- Clear visual hierarchy between AESTORA, ESSENTIALS and OUTDOOR WELLNESS.
+
+The complete official name must remain visible in the primary logo.
+
+Suggested typography:
+
+- Headings: Cormorant Garamond or Playfair Display.
+- Body: Inter or Montserrat.
+- Buttons: Clean modern sans-serif.
+
+Do not use an overly complicated logo symbol.
+
+4. HOMEPAGE DESIGN
+
+Build a complete luxury homepage with the following sections.
+
+A. Announcement bar
+
+A slim premium announcement bar for shipping, customer support or promotional messaging.
+
+Make the content editable through Shopify Theme Editor.
+
+B. Navigation header
+
+Create a minimalist navigation header containing:
+
+- AESTORA ESSENTIALS logo
+- Home
+- Outdoor Saunas
+- Indoor Saunas
+- Cold Plunges
+- Accessories
+- Our Story
+- Search
+- Customer Account
+- Shopping Cart
+
+The header should be clean, elegant and responsive.
+
+C. Hero section
+
+Use a cinematic, large lifestyle photograph of a beautiful cedar outdoor barrel sauna in a landscaped luxury garden or forest setting.
+
+Main headline:
+
+"YOUR PRIVATE SANCTUARY, REDEFINED."
+
+Supporting text:
+
+"Discover the art of outdoor wellness with thoughtfully designed saunas that bring nature, comfort and relaxation into your everyday life."
+
+Primary CTA:
+
+"EXPLORE SAUNAS"
+
+Secondary CTA:
+
+"DISCOVER AESTORA ESSENTIALS"
+
+The hero must be visually striking, spacious and elegant.
+
+Allow the hero image, heading, description and buttons to be edited in Shopify Theme Editor.
+
+D. Featured collections
+
+Display beautifully designed category cards for:
+
+- Outdoor Barrel Saunas
+- Outdoor Cabin Saunas
+- Traditional Finnish Saunas
+- Indoor Infrared Saunas
+- Cold Plunges
+- Sauna Accessories
+
+Each card should have premium photography, a clear title and a link to the relevant collection.
+
+E. Brand introduction
+
+Headline:
+
+"DESIGNED FOR THE ART OF UNWINDING."
+
+Introduce AESTORA ESSENTIALS as a premium outdoor wellness destination.
+
+Use editorial photography and refined typography.
+
+F. Lifestyle gallery
+
+Show realistic luxury outdoor environments featuring:
+
+- Cedar saunas
+- Landscaped gardens
+- Wooden decks
+- Forest properties
+- Modern outdoor architecture
+- Natural stone
+- Warm sauna interiors
+
+Create an elegant image grid with balanced spacing.
+
+G. Why AESTORA ESSENTIALS
+
+Create four premium feature blocks:
+
+- Thoughtful Craftsmanship
+- Premium Materials
+- Elevated Outdoor Living
+- Dedicated Customer Support
+
+Only make claims that can be substantiated by actual business policies and supplier information.
+
+H. Featured products
+
+Display selected products with:
+
+- High-quality imagery
+- Product name
+- Price
+- Short description
+- View Product button
+
+Use Shopify's native product data.
+
+I. Inspiration section
+
+Headline:
+
+"MAKE ROOM FOR WELLNESS."
+
+Include an editorial lifestyle section showing how outdoor saunas can transform residential outdoor spaces.
+
+J. Customer reviews
+
+Use genuine customer reviews only.
+
+Never fabricate reviews, customer identities, ratings or testimonials.
+
+Include compatibility with Shopify review applications.
+
+K. FAQ section
+
+Include questions about:
+
+- Sauna types
+- Materials
+- Installation
+- Delivery
+- Warranty
+- Maintenance
+- Heating systems
+
+L. Newsletter
+
+Headline:
+
+"THE ART OF WELLNESS, DELIVERED."
+
+Include an elegant email subscription section.
+
+M. Footer
+
+Include:
+
+- AESTORA ESSENTIALS branding
+- Outdoor wellness descriptor
+- Shop collections
+- About Us
+- Contact Us
+- Shipping Policy
+- Returns Policy
+- Warranty Information
+- FAQs
+- Privacy Policy
+- Terms of Service
+- Social media links
+- Newsletter subscription
+
+Use a deep forest-green footer with ivory typography.
+
+---
+
+5. COLLECTION PAGES
+
+Create premium collection pages for:
+
+1. Outdoor Barrel Saunas
+2. Outdoor Cabin Saunas
+3. Traditional Finnish Saunas
+4. Indoor Infrared Saunas
+5. Cold Plunges
+6. Sauna Heaters
+7. Sauna Accessories
+
+Each collection page must include:
+
+- Premium collection banner
+- Collection introduction
+- Product grid
+- Product filtering
+- Sorting
+- Product prices
+- Product cards
+- Responsive layouts
+- Clean pagination or load-more functionality where appropriate
+
+The collection design should be consistent with the AESTORA ESSENTIALS brand identity.
+
+6. PRODUCT PAGE DESIGN
+
+This is one of the most important parts of the website.
+
+Our target products cost approximately $3,000–$5,000, so customers must feel confident purchasing from AESTORA ESSENTIALS.
+
+Create a premium product page featuring:
+
+- Large product image gallery
+- Product lifestyle photography
+- Product name
+- Price
+- Product description
+- Available variants
+- Sizes and configurations
+- Seating capacity
+- Wood material
+- Heater specifications
+- Temperature information
+- Dimensions
+- Installation requirements
+- Shipping information
+- Warranty information
+- Quantity selector
+- Add to Cart button
+- Buy Now button
+- Product specifications table
+- Frequently asked questions
+- Related products
+- Genuine customer reviews
+
+Add clear delivery and customer support information near the purchase buttons.
+
+Create an attractive product specifications layout inspired by premium manufacturers.
+
+Make the purchase process clear, professional and trustworthy.
+
+Never invent technical specifications, product certifications, warranty terms or supplier claims.
+
+Use Shopify product metafields where appropriate for technical specifications.
+
+7. PHOTOGRAPHY AND IMAGE DIRECTION
+
+Photography is extremely important to the AESTORA ESSENTIALS brand identity.
+
+Use imagery featuring:
+
+- Luxury cedar barrel saunas
+- Modern outdoor sauna cabins
+- Scandinavian architecture
+- Natural wooden decking
+- Beautiful gardens
+- Forests and mountain landscapes
+- Lakeside properties
+- Warm interior sauna lighting
+- Premium outdoor wellness spaces
+- Natural stone and landscaped outdoor environments
+
+Photography should feel:
+
+- Natural
+- Cinematic
+- Warm
+- Sophisticated
+- Realistic
+- Premium
+- Professionally art-directed
+
+Avoid generic spa photographs, unrelated wellness equipment and cheap-looking stock imagery.
+
+Use actual supplier product photography for product listings wherever possible.
+
+Do not represent AI-generated lifestyle images as actual product photographs.
+
+Do not alter product designs, dimensions or features in ways that could mislead customers.
+
+8. ADDITIONAL WEBSITE PAGES
+
+Create the following pages:
+
+1. About AESTORA ESSENTIALS
+2. Contact Us
+3. Our Collections
+4. Shipping Policy
+5. Returns and Refunds
+6. Warranty Information
+7. Installation Guide
+8. Sauna Maintenance Guide
+9. Frequently Asked Questions
+10. Privacy Policy
+11. Terms of Service
+12. Blog
+13. Search Results
+14. 404 Page
+
+Use editable Shopify page content wherever appropriate.
+
+Do not invent company history, physical locations, telephone numbers, email addresses or business credentials.
+
+Use clearly identifiable placeholders for information that has not been supplied.
+
+9. SHOPIFY TECHNICAL REQUIREMENTS
+
+Build a genuine Shopify Online Store 2.0 theme.
+
+Required Shopify theme structure:
+
+- layout
+- templates
+- sections
+- snippets
+- assets
+- config
+- locales
+- blocks
+
+Technical requirements:
+
+- Shopify Liquid
+- JSON templates
+- CSS
+- Vanilla JavaScript
+- Shopify native product objects
+- Shopify native collection objects
+- Shopify native cart functionality
+- Functional navigation
+- Functional product variants
+- Shopify Theme Editor compatibility
+- Editable sections and blocks
+- Responsive mobile design
+- Responsive desktop design
+- SEO-friendly structure
+- Accessibility best practices
+- Optimised image loading
+- Fast page performance
+- Shopify app block compatibility
+
+Do not create a static HTML website.
+
+Do not create a React application.
+
+Do not use an external database.
+
+Do not hardcode checkout functionality, payment processing, products, prices or fabricated reviews.
+
+Use Shopify's native functionality.
+
+Make sure the theme supports Shopify's standard checkout process.
+
+10. MOBILE DESIGN
+
+The mobile experience must receive the same attention as desktop.
+
+Ensure:
+
+- Responsive navigation
+- Mobile menu
+- Readable typography
+- Optimised product galleries
+- Easy-to-use product variants
+- Visible Add to Cart button
+- Proper image scaling
+- Consistent spacing
+- Fast loading
+- No horizontal overflow
+
+The mobile experience should feel like a premium luxury brand website.
+
+11. CONVERSION AND CUSTOMER TRUST
+
+Because AESTORA ESSENTIALS sells high-ticket products, the website must reduce customer uncertainty.
+
+Include:
+
+- Clear product specifications
+- Transparent pricing
+- Delivery information
+- Warranty details
+- Customer support information
+- Genuine reviews
+- Clear return policy links
+- Easy navigation
+- Strong product photography
+- Professional product descriptions
+- Clear calls to action
+
+Do not use fake urgency, fake countdown timers, fabricated discounts, false stock indicators or misleading trust badges.
+
+12. DESIGN QUALITY
+
+The entire website must maintain a consistent visual identity.
+
+Prioritise:
+
+- Large premium lifestyle photography
+- Clean spacing
+- Beautiful typography
+- Refined product cards
+- Elegant navigation
+- Consistent forest-green accents
+- Natural cedar tones
+- High-quality mobile experience
+- Clear calls to action
+- Customer trust
+- High-ticket conversion
+
+Avoid:
+
+- Excessive animations
+- Crowded layouts
+- Too many colours
+- Generic Shopify layouts
+- Cheap promotional banners
+- Fake reviews
+- Fake trust badges
+- Unsubstantiated claims
+- Unnecessary decorative effects
+
+The finished design must look like a professionally designed luxury wellness company.
+
+13. FINAL DELIVERABLE
+
+Generate the complete Shopify theme source code and package it into a ZIP file named:
+
+AESTORA-ESSENTIALS-OUTDOOR-WELLNESS-THEME.zip
+
+The ZIP must contain the complete Shopify theme structure at its root, not inside an additional nested folder.
+
+Before delivery:
+
+- Validate Liquid syntax.
+- Validate JSON files.
+- Check all templates.
+- Check product pages.
+- Check cart functionality.
+- Check product variants.
+- Check responsive layouts.
+- Check Theme Editor compatibility.
+- Check for missing assets.
+- Check for broken links.
+- Ensure the ZIP can be uploaded directly through Shopify Admin.
+
+Do not claim that the theme is production-ready unless it has actually been validated.
+
+If you cannot generate a complete ZIP, clearly explain what is missing rather than providing a fake or incomplete deliverable.
+
+FINAL DESIGN GOAL
+
+AESTORA ESSENTIALS must look like a sophisticated American luxury outdoor wellness company.
+
+The complete website must have a recognisable forest-green, natural cedar, charcoal, beige and ivory identity.
+
+Customers should feel that they are purchasing a premium lifestyle experience, not simply buying a sauna.
+
+The final result must be visually impressive, trustworthy, elegant, conversion-focused and ready for further Shopify configuration.

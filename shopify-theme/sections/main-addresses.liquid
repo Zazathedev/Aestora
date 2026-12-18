@@ -1,0 +1,44 @@
+<div class="wrap section">
+  <p class="eyebrow">Account</p>
+  <h1 style="font-size:clamp(2.4rem,4vw,4rem);color:var(--deep)">Addresses</h1>
+  <p style="margin:0.8rem 0 1.5rem"><a href="{{ routes.account_url }}">Back to account</a></p>
+  {% for address in customer.addresses %}
+    <div class="panel" style="margin-bottom:1rem">
+      {{ address | format_address }}
+      {% form 'customer_address', address %}
+        {{ form.errors | default_errors }}
+        <label class="stack">Address
+          <input class="field" name="address[address1]" value="{{ form.address1 }}">
+        </label>
+        <label class="stack">City
+          <input class="field" name="address[city]" value="{{ form.city }}">
+        </label>
+        <label class="stack">Postal code
+          <input class="field" name="address[zip]" value="{{ form.zip }}">
+        </label>
+        <label class="stack">Country
+          <select class="field" name="address[country]" data-default="{{ form.country }}">{{ all_country_option_tags }}</select>
+        </label>
+        <button class="btn" style="margin-top:0.8rem" type="submit">Update</button>
+        <button class="btn btn--ghost" type="submit" name="address[_destroy]" value="1">Delete</button>
+      {% endform %}
+    </div>
+  {% endfor %}
+  <h2 style="margin-top:2rem">New address</h2>
+  {% form 'customer_address', customer.new_address %}
+    {{ form.errors | default_errors }}
+    <label class="stack">First name <input class="field" name="address[first_name]" value="{{ form.first_name }}"></label>
+    <label class="stack">Last name <input class="field" name="address[last_name]" value="{{ form.last_name }}"></label>
+    <label class="stack">Address <input class="field" name="address[address1]" value="{{ form.address1 }}"></label>
+    <label class="stack">City <input class="field" name="address[city]" value="{{ form.city }}"></label>
+    <label class="stack">Postal code <input class="field" name="address[zip]" value="{{ form.zip }}"></label>
+    <label class="stack">Country
+      <select class="field" name="address[country]" data-default="{{ form.country }}">{{ all_country_option_tags }}</select>
+    </label>
+    <button class="btn" style="margin-top:0.8rem" type="submit">Save address</button>
+  {% endform %}
+</div>
+
+{% schema %}
+{ "name": "Addresses", "settings": [] }
+{% endschema %}
