@@ -1,9 +1,27 @@
 import { Link, useNavigate, useRouterState } from "@tanstack/react-router";
-import { Menu, Search, ShoppingBag, User, X } from "lucide-react";
+import { Facebook, Instagram, Menu, Search, ShoppingBag, User, X } from "lucide-react";
 import { useEffect, useId, useState, type FormEvent, type ReactNode } from "react";
 import { collections, findVariant } from "@/data/catalog";
 import { useCart } from "@/lib/cart-store";
 import { money } from "@/lib/format";
+
+const socials = [
+  {
+    label: "Instagram",
+    href: "https://www.instagram.com/aestoraessentialsofficial",
+    icon: Instagram,
+  },
+  {
+    label: "Facebook",
+    href: "https://www.facebook.com/share/1M1wj7nMu5/",
+    icon: Facebook,
+  },
+  {
+    label: "TikTok",
+    href: "https://www.tiktok.com/@aestoraessentialofficial",
+    icon: TikTok,
+  },
+] as const;
 
 const nav = [
   { label: "Home", to: "/" as const },
@@ -13,6 +31,34 @@ const nav = [
   { label: "Accessories", to: "/collections/$handle" as const, params: { handle: "sauna-accessories" } },
   { label: "Our Story", to: "/pages/$handle" as const, params: { handle: "about" } },
 ];
+
+function TikTok({ className, strokeWidth = 1.75 }: { className?: string; strokeWidth?: number }) {
+  return (
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={strokeWidth} strokeLinecap="round" strokeLinejoin="round" className={className} aria-hidden="true">
+      <path d="M9 12a4 4 0 1 0 4 4V4a5 5 0 0 0 5 5" />
+    </svg>
+  );
+}
+
+function SocialLinks({ className = "" }: { className?: string }) {
+  return (
+    <ul className={`flex items-center gap-2 ${className}`}>
+      {socials.map((item) => (
+        <li key={item.label}>
+          <a
+            href={item.href}
+            target="_blank"
+            rel="noreferrer"
+            aria-label={item.label}
+            className="flex h-11 w-11 items-center justify-center border border-white/25 text-cream transition-colors hover:border-cedar hover:text-white"
+          >
+            <item.icon className="h-4 w-4" strokeWidth={1.75} />
+          </a>
+        </li>
+      ))}
+    </ul>
+  );
+}
 
 function Logo({ tone = "dark" }: { tone?: "dark" | "light" }) {
   const color = tone === "light" ? "text-cream" : "text-forest";
@@ -30,7 +76,6 @@ export function Shell({ children }: { children: ReactNode }) {
   const [menu, setMenu] = useState(false);
   const [searchOpen, setSearchOpen] = useState(false);
   const [term, setTerm] = useState("");
-  const [socialNote, setSocialNote] = useState(false);
   const [hydrated, setHydrated] = useState(false);
   const navigate = useNavigate();
   const pathname = useRouterState({ select: (state) => state.location.pathname });
@@ -213,6 +258,7 @@ export function Shell({ children }: { children: ReactNode }) {
             <p className="mt-6 max-w-xs text-sm text-beige">
               Nature. Warmth. Reconnection. Premium outdoor wellness for a private sanctuary at home.
             </p>
+            <SocialLinks className="mt-6" />
           </div>
           <FooterCol title="Shop">
             {collections
@@ -238,14 +284,6 @@ export function Shell({ children }: { children: ReactNode }) {
             <Link to="/pages/$handle" params={{ handle: "warranty" }}>Warranty information</Link>
             <Link to="/pages/$handle" params={{ handle: "privacy-policy" }}>Privacy policy</Link>
             <Link to="/pages/$handle" params={{ handle: "terms-of-service" }}>Terms of service</Link>
-            <button type="button" className="text-left" onClick={() => setSocialNote(true)}>
-              Social
-            </button>
-            {socialNote ? (
-              <p className="text-micro normal-case tracking-normal text-beige">
-                Add Instagram or other profiles in the theme settings. No profile has been supplied, so none is linked.
-              </p>
-            ) : null}
           </FooterCol>
         </div>
         <div className="border-t border-white/10">

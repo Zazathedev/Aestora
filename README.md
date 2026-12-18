@@ -45,7 +45,7 @@ This theme does not invent company facts, prices, specifications, warranties, or
    The text in the theme is a placeholder. Replace it, and also paste final policies into **Settings → Policies** so checkout shows them.
 6. Add your support email on the contact page. None is included because none was supplied.
 7. Add a reviews app and place its block in the Reviews section and on the product page. The theme does not show testimonials of its own.
-8. Set the navigation menu to replace the default links, and add social URLs in the footer only when the profiles exist.
+8. Social icons in the footer link to Instagram, Facebook, and TikTok. Change those URLs in the footer settings if a profile moves.
 9. Create a blog (handle `news`) for the journal, or point the footer and inspiration button at the blog you actually use.
 
 Checkout, payment, accounts, and the cart are Shopify’s. The theme does not process cards.
