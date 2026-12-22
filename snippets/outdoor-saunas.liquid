@@ -1,0 +1,25 @@
+<header class="banner">
+  <img src="{{ 'hero.jpg' | asset_url }}" alt="Cedar outdoor sauna in a garden" width="1792" height="1008">
+  <div class="banner__shade"></div>
+  <div class="banner__content">
+    <p class="eyebrow" style="color:var(--beige)">Outdoor</p>
+    <h1>Outdoor saunas</h1>
+    <p class="lede">Barrel rooms, cabin saunas, and traditional Finnish houses for a garden, a deck, or the edge of the trees.</p>
+  </div>
+</header>
+<div class="wrap section">
+  <div class="actions" style="margin-top:0">
+    <a class="btn btn--ghost" href="/collections/outdoor-barrel-saunas">Barrel saunas</a>
+    <a class="btn btn--ghost" href="/collections/outdoor-cabin-saunas">Cabin saunas</a>
+    <a class="btn btn--ghost" href="/collections/traditional-finnish-saunas">Finnish saunas</a>
+  </div>
+  <div class="grid-3" style="margin-top:2.5rem">
+    {% assign groups = "outdoor-barrel-saunas,outdoor-cabin-saunas,traditional-finnish-saunas" | split: "," %}
+    {% for group in groups %}
+      {% assign col = collections[group] %}
+      {% for product in col.products %}
+        {% render 'product-card', card_product: product %}
+      {% endfor %}
+    {% endfor %}
+  </div>
+</div>

@@ -19,11 +19,16 @@
   <div data-page="warranty" data-title="Warranty" hidden>{% render 'guide', handle: 'warranty' %}</div>
   <div data-page="privacy-policy" data-title="Privacy policy" hidden>{% render 'guide', handle: 'privacy-policy' %}</div>
   <div data-page="terms-of-service" data-title="Terms of service" hidden>{% render 'guide', handle: 'terms-of-service' %}</div>
+  <div data-page="outdoor-saunas" data-title="Outdoor saunas" hidden>{% render 'outdoor-saunas' %}</div>
 </div>
 <script>
   (function () {
     var path = window.location.pathname.replace(/\/+$/, "");
-    var match = path.match(/\/pages\/([^/]+)$/);
+    if (path === "/collections/indoor-infrared-saunas") {
+      window.location.replace("/collections/indoor-infrared-sauna");
+      return;
+    }
+    var match = path.match(/\/(?:pages|collections)\/([^/]+)$/);
     if (!match) return;
     var page = document.querySelector('[data-page="' + match[1] + '"]');
     var missing = document.getElementById("not-found");
