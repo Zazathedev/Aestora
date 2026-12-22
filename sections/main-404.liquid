@@ -1,6 +1,4 @@
-{% if request.path == '/pages/about' %}
-  {% render 'our-story' %}
-{% else %}
+<div id="not-found">
   <div class="wrap section" style="padding-top:6rem;padding-bottom:6rem">
     <p class="eyebrow">404</p>
     <h1 style="font-size:clamp(2.6rem,5vw,4.4rem);color:var(--deep);max-width:12ch">This path has not been laid.</h1>
@@ -10,7 +8,22 @@
       <a class="btn btn--ghost" href="/pages/about">Discover AESTORA ESSENTIALS</a>
     </div>
   </div>
-{% endif %}
+</div>
+<div id="about-page" hidden>
+  {% render 'our-story' %}
+</div>
+<script>
+  (function () {
+    var path = window.location.pathname.replace(/\/+$/, "");
+    if (path === "/pages/about" || path.slice(-12) === "/pages/about") {
+      var missing = document.getElementById("not-found");
+      var about = document.getElementById("about-page");
+      if (missing) missing.hidden = true;
+      if (about) about.hidden = false;
+      document.title = "Our story \u2013 {{ shop.name | escape }}";
+    }
+  })();
+</script>
 
 {% schema %}
 { "name": "404", "settings": [] }
