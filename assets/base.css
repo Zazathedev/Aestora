@@ -268,11 +268,11 @@ label.stack span, .kicker {
   overflow: auto;
 }
 .drawer__head, .drawer__foot { padding: 1rem 1.25rem; border-bottom: 1px solid var(--line); display: flex; justify-content: space-between; align-items: center; gap: 0.75rem; }
-.drawer__head .logo { align-items: flex-start; min-width: 0; }
-.drawer__head .logo__name { font-size: 1.15rem; letter-spacing: 0.14em; }
-.drawer__head .logo__sub { font-size: 0.72rem; letter-spacing: 0.16em; }
+.drawer__head .logo { align-items: flex-start; min-width: 0; max-width: calc(100% - 3.5rem); }
+.drawer__head .logo__name { font-size: 1.05rem; letter-spacing: 0.12em; }
+.drawer__head .logo__sub { font-size: 0.68rem; letter-spacing: 0.14em; }
 .drawer__head .logo__tag { display: none; }
-.drawer__head .icon-btn { flex-shrink: 0; }
+.drawer__head .icon-btn { flex-shrink: 0; position: relative; z-index: 2; background: var(--cream); }
 .drawer__foot { border-bottom: 0; border-top: 1px solid var(--line); }
 .drawer a.nav-link {
   display: block;

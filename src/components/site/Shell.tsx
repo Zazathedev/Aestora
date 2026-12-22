@@ -60,14 +60,14 @@ function SocialLinks({ className = "" }: { className?: string }) {
   );
 }
 
-function Logo({ tone = "dark" }: { tone?: "dark" | "light" }) {
+function Logo({ tone = "dark", compact = false }: { tone?: "dark" | "light"; compact?: boolean }) {
   const color = tone === "light" ? "text-cream" : "text-forest";
   const sub = tone === "light" ? "text-beige" : "text-mute";
   return (
-    <Link to="/" className={`flex min-w-0 flex-col items-center leading-none ${color}`} aria-label="AESTORA ESSENTIALS, home">
-      <span className="font-serif text-lg tracking-ui sm:text-2xl sm:tracking-logo">AESTORA</span>
-      <span className="mt-1 font-serif text-xs tracking-ui sm:text-sm sm:tracking-brand">ESSENTIALS</span>
-      <span className={`mt-2 hidden text-micro tracking-ui sm:block ${sub}`}>OUTDOOR WELLNESS</span>
+    <Link to="/" className={`flex min-w-0 flex-col leading-none ${compact ? "items-start" : "items-center"} ${color}`} aria-label="AESTORA ESSENTIALS, home">
+      <span className={`font-serif ${compact ? "text-base tracking-ui" : "text-lg tracking-ui sm:text-2xl sm:tracking-logo"}`}>AESTORA</span>
+      <span className={`mt-1 font-serif ${compact ? "text-xs tracking-ui" : "text-xs tracking-ui sm:text-sm sm:tracking-brand"}`}>ESSENTIALS</span>
+      {compact ? null : <span className={`mt-2 hidden text-micro tracking-ui sm:block ${sub}`}>OUTDOOR WELLNESS</span>}
     </Link>
   );
 }
@@ -216,7 +216,7 @@ export function Shell({ children }: { children: ReactNode }) {
       {menu ? (
         <div className="fixed inset-0 z-50 bg-cream lg:hidden" id="mobile-menu" role="dialog" aria-modal="true" aria-label="Menu">
           <div className="flex items-center justify-between gap-3 px-4 py-4">
-            <Logo />
+            <Logo compact />
             <button type="button" className="inline-flex h-11 w-11 shrink-0 items-center justify-center" onClick={() => setMenu(false)} aria-label="Close menu">
               <X strokeWidth={1.25} />
             </button>
