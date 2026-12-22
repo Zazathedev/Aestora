@@ -3,12 +3,13 @@
     <p class="eyebrow">Journal</p>
     <h1>{{ blog.title }}</h1>
     {% if blog.articles_count == 0 %}
-      <p class="lede">Editorial notes will appear here when you publish them. Do not invent customer stories.</p>
+      <p class="lede">Notes on placing a room, the ritual of heat and cold, and the care of cedar. These are from the house, not from customers.</p>
     {% endif %}
   </div>
 </header>
 {% paginate blog.articles by 9 %}
   <div class="wrap section">
+    {% if blog.articles_count > 0 %}
     <div class="grid-3">
       {% for article in blog.articles %}
         <a class="card" href="{{ article.url }}">
@@ -25,6 +26,25 @@
         </a>
       {% endfor %}
     </div>
+    {% else %}
+      <div class="grid-3">
+        <article class="card">
+          <div class="overflow"><img src="{{ 'hero.jpg' | asset_url }}" alt="A cedar sauna in a garden" loading="lazy"></div>
+          <h3>Placing a sauna in the garden</h3>
+          <p>Put it where you will walk to it. The pad must be level and strong enough for the finished weight. Then walk the path a freight truck can actually reach. A beautiful corner at the bottom of a narrow garden is a crane, or a refusal, if you do not plan the carry. Leave the clearances the maker draws, including room to open the door and to service the heater. If a cold plunge will sit beside it, the surface has to hold the tub full of water, and the drain must not flood a foundation.</p>
+        </article>
+        <article class="card">
+          <div class="overflow"><img src="{{ 'lake.jpg' | asset_url }}" alt="A sauna beside still water" loading="lazy"></div>
+          <h3>Heat, then cold</h3>
+          <p>The collection is built as a sequence, not a single object. A barrel room for a modest footprint. A cabin when the garden wants architecture. A Finnish house when the ritual is older and quieter. Infrared when the heat should live indoors. The cold plunge is the minute after, on its own product page. Choose the room you will use in January, not the one that looks largest in a photograph.</p>
+        </article>
+        <article class="card">
+          <div class="overflow"><img src="{{ 'grain.jpg' | asset_url }}" alt="Close view of cedar grain" loading="lazy"></div>
+          <h3>Caring for cedar</h3>
+          <p>After you step out, leave the door open so the room can dry. Wipe standing water from the benches. Do not soak the interior, and do not seal it in a way that traps moisture unless the maker says to. Exterior cedar turns grey in the weather. That is normal. Oil it only with a finish the manufacturer allows. Stones that crumble should be replaced as the heater’s instructions describe.</p>
+        </article>
+      </div>
+    {% endif %}
     {% if paginate.pages > 1 %}
       <nav class="pagination" aria-label="Pagination">
         {% if paginate.previous %}<a href="{{ paginate.previous.url }}">Previous</a>{% endif %}

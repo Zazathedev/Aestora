@@ -1,11 +1,9 @@
 {
   "sections": {
     "main": {
-      "type": "main-page",
+      "type": "guide",
       "settings": {
-        "eyebrow": "Privacy",
-        "intro": "<p>This is not legal advice and it is not your privacy policy. Have counsel draft the version you publish, including any United States state notices you need. Also paste the final text into Shopify admin policies so checkout can show it.</p><p>A finished policy usually names the business, a real contact, checkout and newsletter data, cookies, whether you sell or share personal information, and how someone asks for access or deletion.</p>",
-        "lede": "A privacy policy has to describe what you actually collect."
+        "handle": "privacy-policy"
       }
     }
   },

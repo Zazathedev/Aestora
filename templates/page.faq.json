@@ -1,82 +1,13 @@
 {
   "sections": {
     "main": {
-      "type": "main-page",
+      "type": "guide",
       "settings": {
-        "eyebrow": "Questions",
-        "intro": "<p>Edit these once your policies are final. If an answer would require a fact you do not have, leave it out.</p>",
-        "lede": "Straight answers. Where a number depends on the product, the product is where it should live."
+        "handle": "faq"
       }
-    },
-    "faq": {
-      "type": "faq",
-      "settings": {
-        "button_label": ""
-      },
-      "blocks": {
-        "q1": {
-          "type": "question",
-          "settings": {
-            "question": "What kinds of saunas are in the collection?",
-            "answer": "<p>Outdoor barrel saunas, outdoor cabin saunas, traditional Finnish saunas, and indoor infrared saunas, with cold plunges, heaters, and accessories alongside them. What is available is whatever you publish in the catalog.</p>"
-          }
-        },
-        "q2": {
-          "type": "question",
-          "settings": {
-            "question": "What are the saunas made from?",
-            "answer": "<p>Wood species is listed on each product when the supplier provides it. Cedar is common in this category. Confirm the material on the specific product. Photographs are not a material certificate.</p>"
-          }
-        },
-        "q3": {
-          "type": "question",
-          "settings": {
-            "question": "How is a sauna installed?",
-            "answer": "<p>Requirements change with the model: base, clearances, and often a dedicated electrical circuit. Installation is not included unless a listing says so. A licensed electrician handles power, and local code governs.</p>"
-          }
-        },
-        "q4": {
-          "type": "question",
-          "settings": {
-            "question": "Where do you deliver?",
-            "answer": "<p>The collection is intended for the United States. Freight method, regions, and lead times belong on the shipping policy once you have decided them.</p>"
-          }
-        },
-        "q5": {
-          "type": "question",
-          "settings": {
-            "question": "What warranty is included?",
-            "answer": "<p>Only the warranty you publish. No length of coverage is assumed by the theme.</p>"
-          }
-        },
-        "q6": {
-          "type": "question",
-          "settings": {
-            "question": "How do I care for the wood and the heater?",
-            "answer": "<p>See the maintenance guide for general habits. The instructions shipped with the unit take precedence.</p>"
-          }
-        },
-        "q7": {
-          "type": "question",
-          "settings": {
-            "question": "What heating systems are used?",
-            "answer": "<p>Traditional rooms may use an electric or a wood-fired heater. Infrared rooms use infrared panels. Confirm the type on the product, and have an electrician review any circuit.</p>"
-          }
-        }
-      },
-      "block_order": [
-        "q1",
-        "q2",
-        "q3",
-        "q4",
-        "q5",
-        "q6",
-        "q7"
-      ]
     }
   },
   "order": [
-    "main",
-    "faq"
+    "main"
   ]
 }

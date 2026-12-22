@@ -1,11 +1,9 @@
 {
   "sections": {
     "main": {
-      "type": "main-page",
+      "type": "guide",
       "settings": {
-        "eyebrow": "Care",
-        "intro": "<p>If the manufacturer\u2019s manual disagrees with this page, follow the manual.</p><h2>After each use</h2><p>Leave the door open so the room can dry. Remove standing water. Empty a wooden bucket.</p><h2>Wood</h2><p>Avoid soaking the interior. Exterior cedar weathers. Do not coat the interior in a way that traps moisture unless the maker says to.</p><h2>Heater and stones</h2><p>Replace stones that crumble, on the maker\u2019s schedule. Do not treat infrared panels like a stone stove.</p><h2>Cold plunge</h2><p>Filtration, sanitation, and winterizing are model-specific. Publish the supplier\u2019s steps on the product.</p>",
-        "lede": "Wood lasts when it can dry. Heaters last when they are used as designed."
+        "handle": "maintenance"
       }
     }
   },
