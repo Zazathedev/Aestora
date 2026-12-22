@@ -1,7 +1,11 @@
 (function () {
   var root = document.documentElement;
   var path = window.location.pathname.replace(/\/+$/, "");
-  var pageMatch = path.match(/\/pages\/([^/]+)$/);
+  if (path === "/collections/indoor-infrared-saunas") {
+    window.location.replace("/collections/indoor-infrared-sauna");
+    return;
+  }
+  var pageMatch = path.match(/\/(?:pages|collections)\/([^/]+)$/);
   if (pageMatch) {
     var storePage = document.querySelector('[data-page="' + pageMatch[1] + '"]');
     var missing = document.getElementById("not-found");
