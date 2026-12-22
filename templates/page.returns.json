@@ -1,11 +1,9 @@
 {
   "sections": {
     "main": {
-      "type": "main-page",
+      "type": "guide",
       "settings": {
-        "eyebrow": "Returns",
-        "intro": "<p>This is not a finished returns policy and it creates no return right. Decide whether accessories can be returned, whether a shipped sauna can be returned at all, who pays return freight, and how a refund is calculated if a crate is opened.</p>",
-        "lede": "High-ticket freight is not a small parcel."
+        "handle": "returns"
       }
     }
   },

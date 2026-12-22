@@ -5,23 +5,33 @@
     <p class="lede">The page is missing, or it has not been published. The collection is still here.</p>
     <div class="actions">
       <a class="btn" href="{{ routes.root_url }}">Home</a>
-      <a class="btn btn--ghost" href="/pages/about">Discover AESTORA ESSENTIALS</a>
+      <a class="btn btn--ghost" href="/collections">Our collections</a>
     </div>
   </div>
 </div>
-<div id="about-page" hidden>
-  {% render 'our-story' %}
+<div id="store-pages">
+  <div data-page="about" data-title="Our story" hidden>{% render 'our-story' %}</div>
+  <div data-page="faq" data-title="Questions" hidden>{% render 'guide', handle: 'faq' %}</div>
+  <div data-page="installation" data-title="Installation guide" hidden>{% render 'guide', handle: 'installation' %}</div>
+  <div data-page="maintenance" data-title="Sauna maintenance" hidden>{% render 'guide', handle: 'maintenance' %}</div>
+  <div data-page="shipping-policy" data-title="Shipping policy" hidden>{% render 'guide', handle: 'shipping-policy' %}</div>
+  <div data-page="returns" data-title="Returns and refunds" hidden>{% render 'guide', handle: 'returns' %}</div>
+  <div data-page="warranty" data-title="Warranty" hidden>{% render 'guide', handle: 'warranty' %}</div>
+  <div data-page="privacy-policy" data-title="Privacy policy" hidden>{% render 'guide', handle: 'privacy-policy' %}</div>
+  <div data-page="terms-of-service" data-title="Terms of service" hidden>{% render 'guide', handle: 'terms-of-service' %}</div>
 </div>
 <script>
   (function () {
     var path = window.location.pathname.replace(/\/+$/, "");
-    if (path === "/pages/about" || path.slice(-12) === "/pages/about") {
-      var missing = document.getElementById("not-found");
-      var about = document.getElementById("about-page");
-      if (missing) missing.hidden = true;
-      if (about) about.hidden = false;
-      document.title = "Our story \u2013 {{ shop.name | escape }}";
-    }
+    var match = path.match(/\/pages\/([^/]+)$/);
+    if (!match) return;
+    var page = document.querySelector('[data-page="' + match[1] + '"]');
+    var missing = document.getElementById("not-found");
+    if (!page || !missing) return;
+    missing.hidden = true;
+    page.hidden = false;
+    var title = page.getAttribute("data-title");
+    if (title) document.title = title + " \u2013 {{ shop.name | escape }}";
   })();
 </script>
 

@@ -4,8 +4,8 @@
       "type": "main-page",
       "settings": {
         "eyebrow": "Correspondence",
-        "intro": "<p>No public email, telephone, or street address has been provided. Add them before launch. The form below delivers to your Shopify store contact inbox.</p>",
-        "lede": "Questions about a product, a delivery, or an order belong here."
+        "lede": "Questions about a product, a delivery, or an order belong here.",
+        "intro": "<p>Tell us the product name, your ZIP code, and whether a freight truck can reach the house. If you are writing about an order, include the order number.</p><p>We answer through this form. You can also reach AESTORA ESSENTIALS on Instagram, Facebook, and TikTok — the icons are in the footer.</p>"
       }
     },
     "form": {
@@ -13,8 +13,5 @@
       "settings": {}
     }
   },
-  "order": [
-    "main",
-    "form"
-  ]
+  "order": ["main", "form"]
 }

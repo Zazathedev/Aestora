@@ -73,15 +73,11 @@ export const pages: Doc[] = [
     handle: "contact",
     title: "Contact Us",
     eyebrow: "Correspondence",
-    lede: "Questions about a product, a delivery, or an order belong here — answered by a person, not by a countdown.",
+    lede: "Questions about a product, a delivery, or an order belong here.",
     blocks: [
       {
-        type: "note",
-        text: "No public email, telephone, or street address has been provided. Add them in the Shopify page before launch. This preview does not send the form anywhere.",
-      },
-      {
         type: "p",
-        text: "When the theme is installed, the contact form delivers to your store’s contact inbox. Say, in the page itself, how quickly you reply and whether you offer help with placement, freight, or specifications.",
+        text: "Tell us the product name, your ZIP code, and whether a freight truck can reach the house. If you are writing about an order, include the order number. We answer through this form. You can also reach AESTORA ESSENTIALS on Instagram, Facebook, and TikTok.",
       },
     ],
   },
@@ -89,36 +85,22 @@ export const pages: Doc[] = [
     handle: "shipping-policy",
     title: "Shipping Policy",
     eyebrow: "Delivery",
-    lede: "Large saunas travel as freight. The terms below are a structure, not a promise.",
+    lede: "We ship to addresses in the United States. A sauna is not a parcel.",
     blocks: [
-      {
-        type: "note",
-        text: "Replace this page with your real shipping terms before you take an order. Do not publish a transit time, a carrier, or a free-shipping offer you have not agreed.",
-      },
-      { type: "h", text: "Where you ship" },
+      { type: "h", text: "Freight and parcel" },
       {
         type: "p",
-        text: "State the United States regions you cover, and any states or addresses you cannot serve. Name islands, remote ZIPs, or sites without truck access if they need a different arrangement.",
+        text: "Saunas, cabins, and cold plunges ship by freight. Someone contacts you to set a delivery window. Smaller accessories may ship by parcel.",
       },
-      { type: "h", text: "How large pieces travel" },
-      {
-        type: "ul",
-        items: [
-          "Freight versus parcel, by product type.",
-          "Whether the price includes curbside, threshold, or white-glove placement.",
-          "Who schedules the appointment, and what happens if a site is not ready.",
-          "Crating, and whether assembly is included.",
-        ],
-      },
-      { type: "h", text: "Lead time" },
+      { type: "h", text: "The address" },
       {
         type: "p",
-        text: "Publish a range you can keep, from order to the freight window. If a product is made to order, say so on that product, not only here.",
+        text: "The site must be reachable by the truck the carrier sends. A steep drive, a narrow gate, or a long carry from the street has to be planned before the truck is dispatched.",
       },
-      { type: "h", text: "Damage in transit" },
+      { type: "h", text: "When it arrives" },
       {
         type: "p",
-        text: "Tell the customer how to note damage on delivery and how quickly to write to you. Name who files the freight claim.",
+        text: "Look at the crate before the driver leaves. Note damage on the delivery receipt, photograph it, and write to us the same day.",
       },
     ],
   },
@@ -126,26 +108,17 @@ export const pages: Doc[] = [
     handle: "returns",
     title: "Returns and Refunds",
     eyebrow: "Returns",
-    lede: "High-ticket freight is not a small parcel. Say what can come back, and what cannot.",
+    lede: "Write to us before you send anything back.",
     blocks: [
-      {
-        type: "note",
-        text: "This is not a finished returns policy. A lawyer or your operations lead should approve the version you publish. Nothing here creates a return right.",
-      },
-      { type: "h", text: "Decide, then write plainly" },
-      {
-        type: "ul",
-        items: [
-          "Whether unused accessories may be returned, and within how many days.",
-          "Whether a sauna, once shipped or assembled, can be returned at all.",
-          "Who pays return freight.",
-          "How a refund is calculated if a crate is opened or a unit is installed.",
-          "Custom sizes or made-to-order finishes, if you offer them.",
-        ],
-      },
+      { type: "h", text: "Accessories" },
       {
         type: "p",
-        text: "Link this page from every product, beside the warranty and the shipping policy, so the decision is visible before checkout.",
+        text: "Unused accessories in their original packaging may be returned within 30 days of delivery. You pay the return shipping unless we sent the wrong item or it arrived damaged.",
+      },
+      { type: "h", text: "Saunas, plunges, and heaters" },
+      {
+        type: "p",
+        text: "A sauna, cold plunge, or heater that has been assembled, used, or made to order is not returnable, unless it is defective or not what you ordered. Write with photographs.",
       },
     ],
   },
@@ -153,26 +126,11 @@ export const pages: Doc[] = [
     handle: "warranty",
     title: "Warranty Information",
     eyebrow: "Warranty",
-    lede: "A warranty is only as useful as the term you can actually service.",
+    lede: "Each product carries the manufacturer’s warranty stated on that product. We help you open the claim.",
     blocks: [
       {
-        type: "note",
-        text: "No warranty length, registration process, or covered part has been supplied. Do not imply a lifetime, structural, or heater warranty until the supplier’s terms are in writing and you know who honors them.",
-      },
-      { type: "h", text: "What to publish" },
-      {
-        type: "ul",
-        items: [
-          "Who provides the warranty: you, the manufacturer, or both, and for which parts.",
-          "The term for the structure, the heater or panels, and electrical components — separately, if they differ.",
-          "What is excluded: commercial use, improper installation, frost, altered wiring, ordinary wear of wood.",
-          "How a customer starts a claim, and what evidence you need.",
-          "Whether labor, freight, or on-site service is included.",
-        ],
-      },
-      {
         type: "p",
-        text: "Repeat the applicable summary on the product page, and keep the full text here.",
+        text: "Coverage is the maker’s written warranty for that model. Misuse, a circuit that was not installed as directed, and the ordinary weathering of exterior wood are not covered. Write through the contact page with the order number, the product name, and photographs.",
       },
     ],
   },
@@ -263,11 +221,11 @@ export const pages: Doc[] = [
     handle: "faq",
     title: "Frequently Asked Questions",
     eyebrow: "Questions",
-    lede: "Straight answers. Where a number depends on the product, the product is where it should live.",
+    lede: "Straight answers about the rooms, the freight, and the care.",
     blocks: [
       {
         type: "p",
-        text: "The questions below match the collection: types, materials, installation, delivery, warranty, maintenance, and heat. Edit them in the theme once your policies are final. If an answer would require a fact you do not have, leave it out.",
+        text: "The collection is outdoor barrel saunas, cabin saunas, traditional Finnish saunas, and indoor infrared rooms, with cold plunges and accessories. Installation is not included unless a product says so. We ship in the United States. Unused accessories may be returned within 30 days. A sauna that has been assembled is not returnable unless it is defective or not as described. The warranty is the manufacturer’s warranty on the product, and we help you open a claim.",
       },
     ],
   },
@@ -275,22 +233,11 @@ export const pages: Doc[] = [
     handle: "privacy-policy",
     title: "Privacy Policy",
     eyebrow: "Privacy",
-    lede: "A privacy policy has to describe what you actually collect.",
+    lede: "We collect only what we need to answer you and to complete an order.",
     blocks: [
       {
-        type: "note",
-        text: "This is not legal advice and it is not your privacy policy. Shopify processes checkout data under its own terms. Have counsel draft the policy you publish, including any state notices you need for United States customers.",
-      },
-      { type: "h", text: "What a finished policy usually covers" },
-      {
-        type: "ul",
-        items: [
-          "Identity of the business and a real contact for privacy requests.",
-          "Data collected at checkout, in the contact form, and in the newsletter.",
-          "Cookies, analytics, and advertising tools you enable.",
-          "Whether you sell or share personal information, as those words are defined in the states you serve.",
-          "How long you keep data, and how someone asks for access or deletion.",
-        ],
+        type: "p",
+        text: "The contact form collects your name, email, and message. Checkout, run by Shopify, collects the delivery details and payment. We do not store your full card number, and we do not sell personal information. A carrier receives the address when an order ships. To ask what we hold, or to leave the newsletter, use the contact page and write “privacy” in the message.",
       },
     ],
   },
@@ -298,22 +245,11 @@ export const pages: Doc[] = [
     handle: "terms-of-service",
     title: "Terms of Service",
     eyebrow: "Terms",
-    lede: "The terms of sale should match the way you actually sell.",
+    lede: "These terms cover shopping with AESTORA ESSENTIALS in the United States.",
     blocks: [
       {
-        type: "note",
-        text: "Do not publish these paragraphs as your terms. They are a list of decisions. Have counsel write the agreement, including limitation of liability, governing law, and how disputes are handled.",
-      },
-      { type: "h", text: "Decisions to make" },
-      {
-        type: "ul",
-        items: [
-          "When a contract is formed: when the order is placed, or when you accept it.",
-          "Pricing errors, and whether you may cancel.",
-          "Title and risk of loss for freight.",
-          "Acceptable use of a sauna, including any residential-only limit.",
-          "How these terms relate to the warranty, the shipping policy, and the returns policy.",
-        ],
+        type: "p",
+        text: "An order is an offer to buy at the price shown, including freight quoted at checkout. We may decline an order we cannot ship, or a price that is plainly a listing error, and we refund what you paid. Descriptions come from the manufacturer — confirm dimensions before you build a base. Shipping, returns, and warranty pages are part of these terms. Products are sold for residential use unless the listing says otherwise.",
       },
     ],
   },

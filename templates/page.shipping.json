@@ -1,11 +1,9 @@
 {
   "sections": {
     "main": {
-      "type": "main-page",
+      "type": "guide",
       "settings": {
-        "eyebrow": "Delivery",
-        "intro": "<p><strong>Replace this page with your real shipping terms before you take an order.</strong> Do not publish a transit time, a carrier, or a free-shipping offer you have not agreed.</p><h2>Where you ship</h2><p>State the United States regions you cover, and any addresses you cannot serve.</p><h2>How large pieces travel</h2><p>Say whether the price includes curbside, threshold, or placement, who schedules the appointment, and whether assembly is included.</p><h2>Lead time</h2><p>Publish a range you can keep. If a product is made to order, say so on that product.</p><h2>Damage in transit</h2><p>Tell the customer how to note damage on delivery and who files the freight claim.</p>",
-        "lede": "Large saunas travel as freight. The notes below are a structure, not a promise."
+        "handle": "shipping-policy"
       }
     }
   },
