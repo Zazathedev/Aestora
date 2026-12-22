@@ -1,5 +1,12 @@
 (function () {
   var root = document.documentElement;
+  var path = window.location.pathname.replace(/\/+$/, "");
+  if (path === "/pages/about" || path.slice(-12) === "/pages/about") {
+    var missing = document.getElementById("not-found");
+    var about = document.getElementById("about-page");
+    if (missing) missing.hidden = true;
+    if (about) about.hidden = false;
+  }
 
   function qs(sel, ctx) { return (ctx || document).querySelector(sel); }
   function qsa(sel, ctx) { return Array.prototype.slice.call((ctx || document).querySelectorAll(sel)); }
