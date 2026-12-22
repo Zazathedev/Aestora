@@ -1,8 +1,9 @@
 import { createFileRoute, notFound } from "@tanstack/react-router";
 import { useState } from "react";
 import { Copy, PageHero } from "@/components/site/Copy";
+import { ProductCard } from "@/components/site/ProductCard";
 import { Shell } from "@/components/site/Shell";
-import { Newsletter } from "@/routes/index";
+import { products } from "@/data/catalog";
 import { getPage, homeFaqs } from "@/data/content";
 
 export const Route = createFileRoute("/pages/$handle")({
@@ -21,6 +22,17 @@ function DocPage() {
       <PageHero eyebrow={page.eyebrow} title={page.title} lede={page.lede} />
       <div className="wrap py-14 lg:py-20">
         <Copy blocks={page.blocks} />
+        {handle === "about" ? (
+          <div className="mt-16">
+            <p className="eyebrow">Discover AESTORA ESSENTIALS</p>
+            <h2 className="mt-3 font-serif text-section text-deep">The full collection.</h2>
+            <div className="mt-10 grid gap-10 sm:grid-cols-2 lg:grid-cols-3">
+              {products.map((product) => (
+                <ProductCard key={product.handle} product={product} />
+              ))}
+            </div>
+          </div>
+        ) : null}
         {handle === "contact" ? <ContactForm /> : null}
         {handle === "faq" ? (
           <div className="mt-10 max-w-3xl">
@@ -33,7 +45,6 @@ function DocPage() {
           </div>
         ) : null}
       </div>
-      {handle === "about" ? <Newsletter /> : null}
     </Shell>
   );
 }

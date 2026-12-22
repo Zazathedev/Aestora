@@ -1,13 +1,7 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { useState } from "react";
-import { ProductCard } from "@/components/site/ProductCard";
 import { Shell } from "@/components/site/Shell";
-import {
-  collections,
-  featuredHandles,
-  getProduct,
-  homeCollectionHandles,
-} from "@/data/catalog";
+import { collections, homeCollectionHandles } from "@/data/catalog";
 import { homeFaqs } from "@/data/content";
 
 export const Route = createFileRoute("/")({
@@ -170,26 +164,6 @@ function Home() {
                 <p className="mt-3 text-sm leading-relaxed text-ink">{reason.text}</p>
               </article>
             ))}
-          </div>
-        </div>
-      </section>
-
-      <section className="py-20 lg:py-28">
-        <div className="wrap">
-          <div className="flex flex-wrap items-end justify-between gap-6">
-            <div>
-              <p className="eyebrow">Selected</p>
-              <h2 className="mt-3 font-serif text-section text-deep">From the collection.</h2>
-            </div>
-            <Link to="/collections" className="text-micro tracking-ui text-forest">
-              All collections
-            </Link>
-          </div>
-          <div className="mt-12 grid gap-10 sm:grid-cols-2 lg:grid-cols-4">
-            {featuredHandles.map((handle) => {
-              const product = getProduct(handle);
-              return product ? <ProductCard key={handle} product={product} /> : null;
-            })}
           </div>
         </div>
       </section>

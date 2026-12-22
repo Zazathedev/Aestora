@@ -46,29 +46,26 @@ export const homeFaqs = [
 export const pages: Doc[] = [
   {
     handle: "about",
-    title: "About AESTORA ESSENTIALS",
+    title: "Our story",
     eyebrow: "Our story",
-    lede: "Nature. Warmth. Reconnection. A private wellness sanctuary, considered for the home.",
+    lede: "Nature. Warmth. Reconnection. A private room for heat, and the quiet after it.",
     blocks: [
       {
         type: "p",
-        text: "AESTORA ESSENTIALS is a premium outdoor wellness collection for the United States. It brings together saunas, cold plunges, and the accessories around them — natural materials, a calm architectural line, and enough information for a careful, high-ticket decision.",
+        text: "A home should have somewhere to leave the day. A cedar room in the garden. A traditional house at the edge of the trees. An infrared room indoors. A cold plunge for the minute that follows. That is AESTORA ESSENTIALS: outdoor saunas, indoor infrared rooms, cold plunges, heaters, and the small objects a ritual actually uses.",
       },
       {
         type: "p",
-        text: "The brand is positioned around cedar, stone, landscape, and the daily ritual of heat and cold. It is not positioned around urgency, discounts, or unnamed testimonials.",
+        text: "The edit stays narrow on purpose. Barrel saunas when the footprint should be modest. Cabin saunas when the garden wants architecture. Finnish rooms when the ritual is older and quieter. Infrared when the heat should live inside. Benches, vents, and cedar fittings when a room needs to be usable, not only photographed.",
       },
+      { type: "h", text: "What you can trust on this site" },
       {
-        type: "h",
-        text: "What this page still needs from you",
-      },
-      {
-        type: "note",
-        text: "A founding year, a founder, a workshop address, a telephone number, and an email have not been supplied. Do not invent them. Replace this note in the Shopify page editor with the story you can stand behind.",
+        type: "p",
+        text: "Each product is listed under the maker’s name, with the details that maker publishes. A dimension, a heater, or a lead time that is not on the page has not been confirmed — it is not filled in to sound complete. Questions go to the contact page, and a person answers them.",
       },
       {
         type: "p",
-        text: "Until that story is written, speak through the work: clear specifications, honest lead times, a warranty you can service, and photography of the products you actually sell.",
+        text: "Everything currently in the collection is below. Start with the room you will actually walk to.",
       },
     ],
   },

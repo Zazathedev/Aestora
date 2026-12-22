@@ -64,10 +64,10 @@ function Logo({ tone = "dark" }: { tone?: "dark" | "light" }) {
   const color = tone === "light" ? "text-cream" : "text-forest";
   const sub = tone === "light" ? "text-beige" : "text-mute";
   return (
-    <Link to="/" className={`flex flex-col items-center leading-none ${color}`} aria-label="AESTORA ESSENTIALS, home">
-      <span className="font-serif text-2xl tracking-logo">AESTORA</span>
-      <span className="mt-1 font-serif text-sm tracking-brand">ESSENTIALS</span>
-      <span className={`mt-2 text-micro tracking-ui ${sub}`}>OUTDOOR WELLNESS</span>
+    <Link to="/" className={`flex min-w-0 flex-col items-center leading-none ${color}`} aria-label="AESTORA ESSENTIALS, home">
+      <span className="font-serif text-lg tracking-ui sm:text-2xl sm:tracking-logo">AESTORA</span>
+      <span className="mt-1 font-serif text-xs tracking-ui sm:text-sm sm:tracking-brand">ESSENTIALS</span>
+      <span className={`mt-2 hidden text-micro tracking-ui sm:block ${sub}`}>OUTDOOR WELLNESS</span>
     </Link>
   );
 }
@@ -125,10 +125,10 @@ export function Shell({ children }: { children: ReactNode }) {
         </p>
       </div>
       <header className="sticky top-0 z-40 border-b border-line bg-cream backdrop-blur-md">
-        <div className="relative flex h-20 items-center justify-between px-5 lg:px-8">
+        <div className="grid h-16 grid-cols-[1fr_auto_1fr] items-center gap-1 px-1 sm:h-20 sm:px-5">
           <button
             type="button"
-            className="inline-flex min-h-11 min-w-11 items-center justify-center lg:hidden"
+            className="inline-flex h-11 w-11 items-center justify-center justify-self-start lg:invisible"
             aria-expanded={menu}
             aria-controls="mobile-menu"
             onClick={() => setMenu(true)}
@@ -136,14 +136,11 @@ export function Shell({ children }: { children: ReactNode }) {
             <Menu strokeWidth={1.25} />
             <span className="sr-only">Open menu</span>
           </button>
-          <div className="hidden w-11 lg:block" />
-          <div className="absolute left-1/2 -translate-x-1/2">
-            <Logo />
-          </div>
-          <div className="flex items-center">
+          <Logo />
+          <div className="flex items-center justify-self-end">
             <button
               type="button"
-              className="inline-flex min-h-11 min-w-11 items-center justify-center"
+              className="inline-flex h-11 w-10 items-center justify-center sm:w-11"
               aria-expanded={searchOpen}
               aria-controls={searchId}
               onClick={() => setSearchOpen((open) => !open)}
@@ -153,20 +150,20 @@ export function Shell({ children }: { children: ReactNode }) {
             </button>
             <Link
               to="/account"
-              className="inline-flex min-h-11 min-w-11 items-center justify-center"
+              className="inline-flex h-11 w-10 items-center justify-center sm:w-11"
               aria-label="Customer account"
             >
               <User strokeWidth={1.25} />
             </Link>
             <button
               type="button"
-              className="relative inline-flex min-h-11 min-w-11 items-center justify-center"
+              className="relative inline-flex h-11 w-10 items-center justify-center sm:w-11"
               aria-label={hydrated ? `Cart, ${count} items` : "Cart"}
               onClick={() => setCartOpen(true)}
             >
               <ShoppingBag strokeWidth={1.25} />
               {hydrated && count > 0 ? (
-                <span className="absolute right-1 top-1 grid min-w-4 place-items-center bg-forest px-1 text-micro text-cream">
+                <span className="absolute right-0.5 top-1 grid min-w-4 place-items-center bg-forest px-1 text-micro text-cream">
                   {count}
                 </span>
               ) : null}
@@ -218,9 +215,9 @@ export function Shell({ children }: { children: ReactNode }) {
 
       {menu ? (
         <div className="fixed inset-0 z-50 bg-cream lg:hidden" id="mobile-menu" role="dialog" aria-modal="true" aria-label="Menu">
-          <div className="flex items-center justify-between px-5 py-5">
+          <div className="flex items-center justify-between gap-3 px-4 py-4">
             <Logo />
-            <button type="button" className="min-h-11 min-w-11" onClick={() => setMenu(false)} aria-label="Close menu">
+            <button type="button" className="inline-flex h-11 w-11 shrink-0 items-center justify-center" onClick={() => setMenu(false)} aria-label="Close menu">
               <X strokeWidth={1.25} />
             </button>
           </div>

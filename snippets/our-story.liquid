@@ -1,0 +1,35 @@
+<header class="page-hero">
+  <div class="wrap">
+    <p class="eyebrow">Our story</p>
+    <h1 style="margin-top:0.6rem">A private room for heat, and the quiet after it.</h1>
+    <p class="lede">Nature. Warmth. Reconnection. AESTORA ESSENTIALS is an outdoor wellness house for homes in the United States.</p>
+  </div>
+</header>
+<div class="wrap section prose">
+  <p>A home should have somewhere to leave the day. A cedar room in the garden. A traditional house at the edge of the trees. An infrared room indoors. A cold plunge for the minute that follows. That is the collection: outdoor saunas, indoor infrared rooms, cold plunges, heaters, and the small objects a ritual actually uses.</p>
+  <p>The edit stays narrow on purpose. Barrel saunas when the footprint should be modest. Cabin saunas when the garden wants architecture. Finnish rooms when the ritual is older and quieter. Infrared when the heat should live inside. Benches, vents, and cedar fittings when a room needs to be usable, not only photographed.</p>
+  <h2>What you can trust on this site</h2>
+  <p>Each product is listed under the maker’s name, with the details that maker publishes. A dimension, a heater, or a lead time that is not on the page has not been confirmed — it is not filled in to sound complete. Questions go to the contact page, and a person answers them. There is no invented founder biography, no invented address, and no unnamed praise.</p>
+  <p>Everything currently offered is below. Start with the room you will actually walk to.</p>
+</div>
+<section class="section" style="padding-top:0">
+  <div class="wrap">
+    <div class="section__head">
+      <p class="eyebrow">Discover AESTORA ESSENTIALS</p>
+      <h2>The full collection.</h2>
+    </div>
+    {% assign catalog = collections.all %}
+    {% if catalog != blank and catalog.products_count > 0 %}
+      <div class="grid-4">
+        {% for product in catalog.products limit: 50 %}
+          {% render 'product-card', card_product: product %}
+        {% endfor %}
+      </div>
+      {% if catalog.products_count > 50 %}
+        <p style="margin-top:2rem"><a class="btn" href="{{ catalog.url }}">All {{ catalog.products_count }} pieces</a></p>
+      {% endif %}
+    {% else %}
+      <p class="empty">The catalog is still being published. Collections will appear here as products are added.</p>
+    {% endif %}
+  </div>
+</section>
